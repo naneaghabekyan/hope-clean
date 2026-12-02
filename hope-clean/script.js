@@ -69,7 +69,6 @@ const monthly = [
 
 const page = document.body.id;     // which page is open: "home", "about", ...
 const accountPages = ["history", "monthly", "manage", "settings"];
-const pagesWithoutButton = ["programs", "donate", "payment", "history", "monthly", "manage", "settings"];
 
 // Reads the value from the address: "program.html?id=food" gives "food"
 function getValue() {
@@ -121,7 +120,7 @@ function makeHeader() {
   let avatar = "";
   if (accountPages.includes(page)) {            // account pages show the avatar instead
     signIn = "";
-    avatar = `<a href="settings.html"><span class="avatar"><i class="bi bi-person"></i></span> <i class="bi bi-chevron-down"></i></a>`;
+    avatar = `<div class="who"><span class="avatar"><i class="bi bi-person"></i></span> <i class="bi bi-chevron-down"></i>`;
   }
   return `
     <div class="header">
@@ -142,10 +141,6 @@ function makeHeader() {
 }
 
 function makeCta() {
-  let button = "";
-  if (!pagesWithoutButton.includes(page)) {
-    button = `<a class="btn" href="donate.html">Make a donation <i class="bi bi-arrow-right"></i></a>`;
-  }
   return `
     <div class="cta">
       <div class="circle" style="left:-150px; top:-60px; width:400px; height:340px;"></div>
@@ -153,7 +148,7 @@ function makeCta() {
       <div class="box">
         <h2><i class="bi bi-flower1"></i> Be part of a kinder, stronger Armenia</h2>
         <p>Your support helps us create opportunities and brighter futures for those who need it most.</p>
-        ${button}
+        <a class="btn" href="donate.html">Make a donation <i class="bi bi-arrow-right"></i></a>
       </div>
     </div>`;
 }
@@ -214,17 +209,13 @@ function makeSidebar() {
   const links = [
     { id: "history", href: "history.html", icon: "bi-clock", text: "Donation history" },
     { id: "monthly", href: "monthly.html", icon: "bi-calendar3", text: "Monthly donations" },
-    { id: "volunteering", href: "", icon: "bi-people", text: "My volunteering" },
     { id: "settings", href: "settings.html", icon: "bi-gear", text: "Settings" }
   ];
-  let html = `<div class="who"><span class="avatar"><i class="bi bi-person"></i></span><div><b>Anna Manukyan</b>anna@gmail.com</div></div>`;
-  if (page === "settings") {
-    html = `<div class="who"><span class="avatar">AM</span><div>anna@gmail.com</div></div>`;
-  }
+  let html = `<div class="who"><span class="avatar">AM</span><div>anna@gmail.com</div></div>`; //ավելացնել լինկ դեպի պռոֆիլ
   for (let i = 0; i < links.length; i++) {
     const link = links[i];
     let attributes = "";
-    if (link.href !== "") { attributes += ` href="${link.href}"`; }       // no href = no link yet
+    { attributes += ` href="${link.href}"`; }       // no href = no link yet
     if (link.id === active) { attributes += ` class="current"`; }
     if (link.id === "settings") { html += `<hr>`; }
     html += `<a${attributes}><i class="bi ${link.icon}"></i>${link.text}</a>`;
