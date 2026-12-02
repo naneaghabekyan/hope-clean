@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Settings - HOPE</title>
+  <!-- The font and the icons come from the internet -->
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Caveat:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="settings">
+
+  <div id="header"></div>   <!-- the menu is built by script.js -->
+
+  <div class="page">
+    <div class="circle" style="left:-90px; top:-50px; width:350px; height:300px; background:#d7eaff;"></div>
+    <div class="box dash">
+      <div class="side" id="sidebar"></div>   <!-- the menu is built by script.js -->
+      <div class="panel">
+        <div class="avatar settings-avatar">AM<i class="bi bi-camera"></i></div>
+
+        <div class="section">
+          <h2>Personal information</h2>
+          <p>Used for donation acknowledgments, tax receipts, and personalized communication.</p>
+          <div class="two-columns" style="gap:0 26px;">
+            <div style="width:439px;"><label>First name</label><input value="Anna"></div>
+            <div style="width:439px;"><label>Last name</label><input value="Manukyan"></div>
+            <div style="width:439px;"><label>Employment status (optional)</label><select><option></option><option>Employed</option><option>Self-employed</option><option>Student</option><option>Retired</option></select></div>
+          </div>
+        </div>
+
+        <div class="section">
+          <h2>Contact details</h2>
+          <p>Helps us send donation receipts and updates.</p>
+          <div class="two-columns" style="gap:0 26px;">
+            <div style="width:439px;"><label>Email</label><div class="field right"><input value="anna@gmail.com" style="background:#eef6ff;"><i class="bi bi-check-circle" style="color:#1f8a5b; font-size:18px; top:14px;"></i></div></div>
+            <div style="width:439px;"><label>Phone number (optional)</label><div class="field right"><span class="flag"></span><input value="+374 91 234 567" style="padding-left:50px;"><i class="bi bi-question-circle" style="font-size:18px; top:14px;"></i></div></div>
+            <div style="width:439px;"><label>Country</label><select><option>Armenia</option><option>Georgia</option><option>United States</option><option>Other</option></select></div>
+            <div style="width:439px;"><label>City (optional)</label><input></div>
+          </div>
+        </div>
+
+        <div style="text-align:right; margin-top:24px;"><a class="btn btn-small" style="height:46px; line-height:44px;" onclick="saveSettings()">Save changes</a></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="cta"></div>
+  <div id="footer"></div>   <!-- built by script.js -->
+
+  <script src="script.js"></script>
+</body>
+</html>

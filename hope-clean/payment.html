@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Complete your donation - HOPE</title>
+  <!-- The font and the icons come from the internet -->
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Caveat:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="payment">
+
+  <div id="header"></div>   <!-- the menu is built by script.js -->
+
+  <div class="page">
+    <div class="circle" style="left:-90px; top:-50px; width:350px; height:300px; background:#d7eaff;"></div>
+
+    <div class="pay-layout">
+
+      <!-- ===== CARD DETAILS ===== -->
+      <div class="form-card pay-card" id="pay-card">
+        <p class="eyebrow">Together for lasting change</p>
+        <h1>Complete your donation</h1>
+        <p style="font-size:20px;">Your support creates meaningful change.</p>
+
+        <div class="step"><span>1</span>Payment details</div>
+        <div class="indent">
+          <label style="margin-top:0;">Card number</label>
+          <div class="field right"><input id="card" placeholder="0000 0000 0000 0000"><i class="bi bi-credit-card"></i></div>
+          <div class="two-columns" style="gap:0 26px;">
+            <div class="half"><label>Expiry date</label><div class="field right"><input id="expiry" placeholder="MM / YY"><i class="bi bi-calendar3"></i></div></div>
+            <div class="half"><label>CVV / CVC</label><div class="field right"><input id="cvv" placeholder="123"><i class="bi bi-eye"></i></div></div>
+          </div>
+          <a class="btn btn-wide pay-big" onclick="pay()">Donate <span id="pay-amount">$100</span> <i class="bi bi-arrow-right"></i></a>
+          <div class="logos">
+            <span>VISA</span>
+            <span><i style="display:inline-block; width:34px; height:34px; border-radius:50%; background:#eb001b;"></i><i style="display:inline-block; width:34px; height:34px; border-radius:50%; background:#f79e1b; margin-left:-12px;"></i></span>
+            <span>ArCa</span>
+          </div>
+          <p style="text-align:center; font-size:16px;"><i class="bi bi-shield-check"></i> Your payment details are protected and transmitted securely.</p>
+        </div>
+      </div>
+
+      <!-- ===== SUMMARY ===== -->
+      <div>
+        <div class="summary">
+          <h3>Donation summary</h3>
+          <div class="row"><span>Program</span><b id="s-program"></b></div>
+          <div class="row"><span>Frequency</span><b id="s-frequency"></b></div>
+          <div class="row"><span>Amount</span><b id="s-amount" style="color:#2e78b7; font-size:18px;"></b></div>
+          <hr style="border:0; border-top:1px solid #d3e3f0;">
+          <p><i class="bi bi-heart"></i> Thank you. Your support creates meaningful change.</p>
+        </div>
+        <div class="secure"><b>Secure donation</b>Your payment details are protected and transmitted securely.</div>
+        <div class="polaroids">
+          <img src="images/about-family.jpg" alt="" style="left:10px; top:20px; transform:rotate(-6deg);">
+          <img src="images/health.jpg" alt="" style="left:190px; top:0; transform:rotate(5deg);">
+          <img src="images/about-boy.jpg" alt="" style="left:30px; top:170px; transform:rotate(4deg);">
+          <img src="images/food.jpg" alt="" style="left:200px; top:160px; transform:rotate(-4deg);">
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div id="cta"></div>
+  <div id="footer"></div>   <!-- built by script.js -->
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+HOPE CHARITY WEBSITE - START HERE
+=================================
+
+HOW TO OPEN IT
+1. Extract the zip file first (do not open files inside the zip).
+2. Open the folder "hope-clean" in VS Code (File > Open Folder).
+3. Double-click index.html in your file explorer to see the website in the browser.
+   (You need internet: the font and the icons are loaded from the web.)
+
+THE FILES (11 pages + 2 code files)
+  index.html      Home                      about.html     About us
+  programs.html   All programs              program.html   ONE page for every program
+  donate.html     Donation form             payment.html   Card details
+  contact.html    Contact form              settings.html  Settings
+  history.html    Donation history          monthly.html   Monthly donations
+  manage.html     Manage a monthly donation
+  style.css       ALL the design (colours are listed at the top as variables)
+  script.js       ALL the logic + the parts shared by every page
+  images/         The pictures
+
+WHAT script.js BUILDS FOR YOU (so nothing is copied from page to page)
+  - the header (menu), the band "Be part of a kinder, stronger Armenia", the footer
+  - the menu on the left of the account pages
+  - the program cards, the program page, the donation history and monthly donations
+  Each page says what it is with <body id="home">, <body id="about"> ...
+  and script.js reads that id to know what to build.
+
+COMMON CHANGES
+  - A colour ............... the list at the top of style.css
+  - A program .............. the list "programs" at the top of script.js
+  - The menu or the footer . the functions makeHeader() / makeFooter() in script.js
+  - A text on a page ....... the .html file of that page
+  - What a button does ..... script.js (every function has a comment above it)
+
+NOTES
+  - The site is made for a 1440px wide screen.
+  - "Volunteering" has no link yet (an <a> without href).
+  - There is no server: "Sign In" just opens the account pages. Cancelled monthly
+    donations are remembered in the browser; clicking "Sign In" again restores them.

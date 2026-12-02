@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Monthly donations - HOPE</title>
+  <!-- The font and the icons come from the internet -->
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Caveat:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="monthly">
+
+  <div id="header"></div>   <!-- the menu is built by script.js -->
+
+  <div class="page">
+    <div class="circle" style="left:-90px; top:-50px; width:350px; height:300px; background:#d7eaff;"></div>
+    <div class="box dash">
+      <div class="side" id="sidebar"></div>   <!-- the menu is built by script.js -->
+      <div class="panel">
+        <h1>Monthly donations</h1>
+        <p class="sub">Manage your recurring donations.</p>
+        <hr style="border:0; border-top:2px solid #d6ecf3; margin:26px 0 24px;">
+        <div class="row"><h3 style="font-size:20px;">Active donations</h3><span id="count" style="font-size:14px;"></span></div>
+        <div id="list"></div>   <!-- the donations are made by script.js -->
+      </div>
+    </div>
+  </div>
+
+  <div id="cta"></div>
+  <div id="footer"></div>   <!-- built by script.js -->
+
+  <script src="script.js"></script>
+</body>
+</html>

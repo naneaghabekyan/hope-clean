@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Home - HOPE</title>
+  <!-- The font and the icons come from the internet -->
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Caveat:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="home">
+
+  <div id="header"></div>   <!-- the menu is built by script.js -->
+
+  <div class="page">
+
+    <!-- ===== TOP: title and photo ===== -->
+    <div class="box hero">
+      <p class="hero-small">For our people.</p>
+      <h1>For Armenia.<span>For our communities.</span></h1>
+      <p class="hero-text">Hope grows where people care.</p>
+      <a class="btn" href="donate.html">Make a donation <i class="bi bi-arrow-right"></i></a>
+      <!-- the photo and the blue shapes behind it are one ready-made picture -->
+      <img class="hero-photo" src="images/hero-shape.webp" alt="A smiling girl lying on the grass">
+    </div>
+
+    <!-- ===== AREAS OF IMPACT: tabs + cards (the cards are made by script.js) ===== -->
+    <div class="box areas">
+      <div class="row">
+        <h2>Areas of impact</h2>
+        <a class="blue-link" href="programs.html">View all programs <i class="bi bi-arrow-right"></i></a>
+      </div>
+      <div class="tabs">
+        <button class="tab on" onclick="showCategory(this, 'education')"><i class="bi bi-book"></i>Education</button>
+        <button class="tab" onclick="showCategory(this, 'healthcare')"><i class="bi bi-heart"></i>Healthcare</button>
+        <button class="tab" onclick="showCategory(this, 'families')"><i class="bi bi-people"></i>Support for Families</button>
+        <button class="tab" onclick="showCategory(this, 'community')"><i class="bi bi-flower2"></i>Community Development</button>
+        <button class="tab" onclick="showCategory(this, 'emergency')"><i class="bi bi-bandaid"></i>Emergency Relief</button>
+      </div>
+      <div class="slider-area">
+        <button class="arrow arrow-left" onclick="slide(-431)"><i class="bi bi-arrow-left"></i></button>
+        <div class="slider" id="slider"></div>
+        <button class="arrow arrow-right" onclick="slide(431)"><i class="bi bi-arrow-right"></i></button>
+        <div class="dots"><span class="on"></span><span></span><span></span><span></span></div>
+      </div>
+    </div>
+
+    <!-- ===== NUMBERS ===== -->
+    <div class="stats">
+      <div class="circle" style="right:-120px; top:-80px; width:520px; height:520px; background:#d3e9fc;"></div>
+      <div class="box">
+        <h2>Creating real change<br>together</h2>
+        <div class="stat-row">
+          <div class="stat"><div class="icon"><i class="bi bi-person"></i></div><b>5,000+</b><span>Children supported</span></div>
+          <div class="stat"><div class="icon"><i class="bi bi-heart"></i></div><b>120+</b><span>Completed projects</span></div>
+          <div class="stat"><div class="icon"><i class="bi bi-people"></i></div><b>2,000+</b><span>Volunteers</span></div>
+          <div class="stat"><div class="icon"><i class="bi bi-geo-alt"></i></div><b>25+</b><span>Communities reached</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== COMPLETED PROJECTS + VOICES OF HOPE ===== -->
+    <div class="box">
+      <div class="banner">
+        <div class="icon" style="width:56px; height:56px; line-height:56px; flex:none;"><i class="bi bi-check-circle"></i></div>
+        <div><h3>See the change we have made together</h3><p>Explore the projects your kindness has helped bring to life.</p></div>
+        <a class="btn btn-white" href="programs.html?done" style="flex:none;">View completed projects <i class="bi bi-arrow-right"></i></a>
+      </div>
+      <div class="row voices">
+        <h2>VOICES OF HOPE</h2>
+        <div><button class="arrow" style="position:static; margin-left:12px;"><i class="bi bi-arrow-left"></i></button><button class="arrow" style="position:static; margin-left:12px;"><i class="bi bi-arrow-right"></i></button></div>
+      </div>
+      <div class="quotes">
+        <div class="quote"><span class="avatar">AS</span>
+          <div><p>“Volunteering with Hope has been one of the most meaningful experiences in my life. I’ve met inspiring people and seen how real change happens.”</p><b>Ani S.</b><small>Volunteer</small></div>
+          <span class="quote-mark">”</span></div>
+        <div class="quote"><span class="avatar">KM</span>
+          <div><p>“It gives me great joy to support an organization that truly makes a difference in people’s lives. Hope brings transparency and real impact.”</p><b>Karen M.</b><small>Donor</small></div>
+          <span class="quote-mark">”</span></div>
+      </div>
+    </div>
+
+    <!-- ===== QUESTIONS ===== -->
+    <div class="box faq">
+      <div class="faq-left">
+        <h2>You might be wondering</h2>
+        <details><summary>How can I make a donation?</summary><p>Press “Donate”, choose a program and an amount, and pay securely by card. You can give once or every month.</p></details>
+        <details><summary>Are your programs free for beneficiaries?</summary><p>Yes. Every program is free for the people it supports.</p></details>
+        <details><summary>Can I volunteer with Hope?</summary><p>Yes! We are always glad to welcome new volunteers. More information will be available soon.</p></details>
+        <details><summary>Can I visit the communities you work with?</summary><p>Yes. Contact us and we will arrange a visit together with our local team.</p></details>
+        <details><summary>How will my donation be used?</summary><p>Your gift goes to the program you choose. You can follow its progress on the program page.</p></details>
+        <div class="help">
+          <i class="bi bi-chat" style="font-size:30px; color:#2e78b7;"></i>
+          <div><h3>Still have questions?</h3><p>Feel free to contact us — we are happy to help.</p></div>
+          <a class="btn btn-small" href="contact.html">Contact us <i class="bi bi-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="faq-photo">
+        <div class="circle" style="right:-50px; top:-25px; width:230px; height:230px; background:#d3e9fc;"></div>
+        <img src="images/faq.jpg" alt="A little girl in a yellow dress">
+        <i class="bi bi-heart"></i>
+      </div>
+    </div>
+
+  </div>
+
+  <div id="cta"></div>
+  <div id="footer"></div>   <!-- built by script.js -->
+
+  <script src="script.js"></script>
+</body>
+</html>
