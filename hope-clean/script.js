@@ -118,19 +118,21 @@ function cancelledList() {
 function makeHeader() {
   let signIn = `<a href="history.html" onclick="localStorage.clear()">Sign In</a>`;
   let avatar = "";
-  if (accountPages.includes(page)) {            // account pages show the avatar instead
+
+  if (accountPages.includes(page)) {
     signIn = "";
     avatar = `<div class="who"><span class="avatar"><i class="bi bi-person"></i></span> <i class="bi bi-chevron-down"></i>`;
   }
+
   return `
     <div class="header">
       <div class="header-in">
         <a class="logo" href="index.html">HOPE</a>
         <div class="menu">
-          <a href="about.html">About Us</a>
-          <a href="programs.html">Programs</a>
+          <a href="about.html" class="${page === 'about' ? 'on' : ''}">About Us</a>
+          <a href="programs.html" class="${page === 'programs' ? 'on' : ''}">Programs</a>
           <a>Volunteering</a>
-          <a href="contact.html">Contact Us</a>
+          <a href="contact.html" class="${page === 'contact' ? 'on' : ''}">Contact Us</a>
           ${signIn}
           <a class="donate-btn" href="donate.html">Donate</a>
           <span><i class="bi bi-globe2"></i> En</span>
@@ -139,6 +141,7 @@ function makeHeader() {
       </div>
     </div>`;
 }
+
 
 function makeCta() {
   return `
@@ -224,18 +227,18 @@ function makeSidebar() {
 }
 
 // One program card. look = "card" (home page) or "pcard" (programs page)
-function makeCard(p, look) {
+function makeCard(p, type) {
   const link = "program.html?id=" + p.id;
   let buttons = `<a class="btn btn-small" href="donate.html?program=${p.id}">Donate</a><a class="btn btn-small btn-white">Volunteer</a>`;
   if (p.done) {
     buttons = `<a class="btn btn-small btn-white" href="${link}">View details</a>`;   // completed: no Donate / Volunteer
   }
   let tag = "";
-  if (look === "pcard") {
+  if (type === "pcard") {
     tag = `<span class="tag ${p.color}">${p.tag}</span>`;
   }
   return `
-    <div class="${look}">
+    <div class="${type}">
       <a href="${link}"><img src="images/${p.image}.jpg" alt=""></a>
       ${tag}
       <h3>${p.title}</h3>
@@ -249,6 +252,11 @@ function makeCard(p, look) {
 
 /* ---------- 4. HOME PAGE ---------- */
 
+function showCategory(button, category) {      // called by the tabs
+  highlight(button);
+  drawHomeCards(category);
+}
+
 // Shows the cards of one category inside the slider
 function drawHomeCards(category) {
   let html = "";
@@ -259,11 +267,6 @@ function drawHomeCards(category) {
   }
   document.getElementById("slider").innerHTML = html;
   document.getElementById("slider").scrollLeft = 0;
-}
-
-function showCategory(button, category) {      // called by the tabs
-  highlight(button);
-  drawHomeCards(category);
 }
 
 function slide(distance) {                     // called by the arrows
@@ -333,7 +336,7 @@ function startProgram() {
   setText("time", p.days + " days left");
   document.getElementById("image").src = "images/" + p.image + ".jpg";
   document.getElementById("bar").style.width = percent(p) + "%";
-  document.getElementById("donate-link").href = "donate.html?program=" + p.id;
+  document.getElementById("donate-link").href = "donate.html?program=" + p  .id;
 
   let infoHtml = "";
   for (let i = 0; i < info.length; i++) {
@@ -394,6 +397,7 @@ function continueToPayment() {
 
   if (select.value === "" || amount === "" || first === "" || last === "" || email === "") {
     alert("Please choose a program, an amount and fill in your name and email.");
+    
     return;
   }
   if (!email.includes("@")) {                  // a real email always contains "@"
@@ -413,11 +417,6 @@ function startPayment() {
   let program = localStorage.getItem("program");
   let amount = localStorage.getItem("amount");
   let kind = localStorage.getItem("frequency");
-  if (program === null) {                      // nothing chosen yet: show an example
-    program = "Education program";
-    amount = 100;
-    kind = "Monthly";
-  }
   setText("s-program", program);
   setText("s-frequency", kind);
   setText("s-amount", "$" + amount);

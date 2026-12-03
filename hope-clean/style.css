@@ -76,6 +76,7 @@ select option {
 .header-in { display: flex; justify-content: space-between; align-items: center; width: 1310px; height: 88px; margin: 0 auto; }
 .logo { font-size: 26px; font-weight: 800; color: var(--dark); }
 .menu { display: flex; align-items: center; gap: 38px; font-weight: 700; color: var(--dark); }
+.on { color: var(--blue); }
 .donate-btn { height: 43px; line-height: 43px; padding: 0 25px; background: var(--yellow); border-radius: 22px; font-weight: 800; }
 .avatar { display: inline-block; flex: none; width: 40px; height: 40px; line-height: 40px; border-radius: 50%; background: var(--light); color: var(--blue); text-align: center; font-weight: 800; }
 .cta { position: relative; overflow: hidden; padding: 69px 0 64px; background: var(--light); text-align: center; }
@@ -191,7 +192,7 @@ details p { padding-bottom: 18px; }
 .grid { display: flex; flex-wrap: wrap; gap: 24px; padding-bottom: 120px; }
 .script { position: absolute; font-family: "Caveat", cursive; font-size: 24px; line-height: 29px; color: #7fa9d0; transform: rotate(-8deg); }
 
-.pcard { width: 372px; height: 348px; background: var(--white); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; box-shadow: var(--shadow); }
+.pcard { width: 372px; height: 370px; background: var(--white); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; box-shadow: var(--shadow); }
 .pcard img { width: 100%; height: 132px; object-fit: cover; }
 .pcard .tag { position: relative; margin: -13px 0 0 20px; }
 .pcard h3 { margin: 10px 20px 6px; font-size: 20px; }

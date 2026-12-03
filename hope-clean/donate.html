@@ -24,7 +24,8 @@
 
         <div class="step"><span>1</span>Donation frequency</div>
         <div class="indent">
-          <button class="pill on" onclick="chooseFrequency(this)">Monthly</button><button class="pill" onclick="chooseFrequency(this)">One time</button>
+          <button class="pill on" onclick="chooseFrequency(this)">Monthly</button>
+          <button class="pill" onclick="chooseFrequency(this)">One time</button>
         </div>
         <p class="note indent" id="note">*Your donation will be charged every 30 days. You can cancel your monthly donation at any time.</p>
 
@@ -39,9 +40,8 @@
           </div>
         </div>
 
-        <div class="step"><span>3</span>Amount <small style="font-weight:600; font-size:14px;">(USD)</small></div>
+        <div class="step"><span>3</span>Donation amount<small>(USD)</small></div>
         <div class="indent">
-          <label style="margin-top:0;">Donation amount</label>
           <div class="field"><i style="font-style:normal; font-weight:700;">$</i><input id="amount" type="number" value="100"></div>
           <div class="amounts" style="margin-top:16px;">
             <button class="pill" onclick="chooseAmount(this, 25)">$25</button><button class="pill" onclick="chooseAmount(this, 50)">$50</button><button class="pill on" onclick="chooseAmount(this, 100)">$100</button><button class="pill" onclick="chooseAmount(this, 0)">Other</button>
