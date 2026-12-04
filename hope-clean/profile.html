@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>profile | HOPE</title>
+        <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Caveat:wght@500&display=swap" rel="stylesheet">
+        <link rel="stylesheet"href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"> 
+        <link rel="stylesheet" href="style.css">
+        <link rel="stylesheet" href="style_yelena.css">
+    </head>
+
+    <body data-page="profile">
+        <header id="header"></header>
+        <div class="profile-layout">
+            <aside class="profile-sidebar">
+                <nav class="sidebar-menu">
+                    <a href="#" class="sidebar-link active">
+                        <i class="fa-solid fa-user"></i>
+                        <span>My Profile</span>
+                    </a>
+
+                    <a href="#" class="sidebar-link">
+                        <i class="fa-solid fa-hand-holding-heart"></i>
+                        <span>Volunteer opportunities</span>
+                    </a>
+
+                    <a href="#" class="sidebar-link">
+                        <i class="fa-solid fa-heart"></i>
+                        <span>Donations</span>
+                    </a>
+
+                    <a href="#" class="sidebar-link">
+                        <i class="fa-solid fa-envelope"></i>
+                        <span>Messages</span>
+                    </a>
+
+                    <a href="#" class="sidebar-link">
+                        <i class="fa-solid fa-gear"></i>
+                        <span>Settings</span>
+                    </a>
+
+                    <div class="sidebar-divider"></div>
+
+                    <a href="#" class="sidebar-link">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                        <span>Sign out</span>
+                    </a>
+                </nav>
+
+            </aside>
+
+            <main class="profile-container">
+                <section class="user-profile-card">
+                    <div class="user-profile-info">
+                        <img 
+                            src="images/profile-photo.jpg"
+                            alt="Profile picture"
+                            class="profile-picture"
+                        >
+
+                        <div class="user-details">
+
+                            <h1>Anna Manukyan</h1>
+
+                            <p>
+                                <i class="fa-solid fa-envelope"></i>
+                                <span>Email: anna.manukyan@gmail.com</span>
+                            </p>
+                            
+                            <p>
+                                <i class="fa-solid fa-phone"></i>
+                                <span>Phone: +374 12 34 56 78</span>
+                            </p>
+
+                            <p class="user-description">
+                                Great things begin with small steps.
+                            </p>
+
+                        </div>
+                    </div>
+                    <button class="edit-profile-btn" type="button">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                        <span>Edit profile</span>
+                    </button>
+
+                </section>
+
+                <!-- Պրոֆիլի նավիգացիոն վահանակ -->
+                <nav class="profile-tabs">
+
+                    <a href="#" class="profile-tab active">
+                        <i class="fa-solid fa-house"></i>
+                        <span>Overview</span>
+                    </a>
+
+                    <a href="#" class="profile-tab">
+                        <i class="fa-regular fa-calendar-days"></i>
+                        <span>Calendar</span>
+                    </a>
+
+                    <a href="#" class="profile-tab">
+                        <i class="fa-solid fa-award"></i>
+                        <span>My Achievements</span>
+                    </a>
+
+                </nav>
+
+                <section class="overview-section">
+
+                    <h2>My Overview</h2>
+
+                    <div class="overview-cards">
+
+                        <div class="overview-card">
+                            <div class="overview-icon">
+                                <i class="fa-regular fa-clock"></i>
+                            </div>
+
+                            <div class="overview-info">
+                                <h3>Total hours</h3>
+                                <p>48 <span>hours</span></p>
+                            </div>
+                        </div>
+
+                        <div class="overview-card">
+                            <div class="overview-icon">
+                                <i class="fa-solid fa-hand-holding-heart"></i>
+                            </div>
+
+                            <div class="overview-info">
+                                <h3>Completed activities</h3>
+                                <p>6 <span>projects</span></p>
+                            </div>
+                        </div>
+
+                        <div class="overview-card">
+                            <div class="overview-icon">
+                                <i class="fa-solid fa-heart"></i>
+                            </div>
+
+                            <div class="overview-info">
+                                <h3>Total donations</h3>
+                                <p>12 <span>donations</span></p>
+                            </div>
+                        </div>
+
+                        <div class="overview-card">
+                            <div class="overview-icon">
+                                <i class="fa-solid fa-star"></i>
+                            </div>
+
+                            <div class="overview-info">
+                                <h3>Average rating</h3>
+                                <p>4.8 <span>/5</span></p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <section class="recent-activities">
+                    <div class="section-header">
+                        <h2>Recent Activities</h2>
+                        <a href="#">View all</a>
+                    </div>
+
+                    <div class="activity-card">
+                        <div class="activity-info">
+                            <h3>Plant a Greener Dilijan</h3>
+                            <p>
+                                <i class="fa-regular fa-calendar"></i>
+                                November 25, 2026
+                            </p>
+                        </div>
+                        <span class="activity-status completed">Completed</span>
+                    </div>
+
+                    <div class="activity-card">
+                        <div class="activity-info">
+                            <h3>Community Education Program</h3>
+                            <p>
+                                <i class="fa-regular fa-calendar"></i>
+                                December 2, 2026
+                            </p>
+                        </div>
+                        <span class="activity-status ongoing">Ongoing</span>
+                    </div>
+                </section>
+
+
+
+                <!--կալենդար-->
+                <section class="calendar-section">
+                    <div class="section-header">
+                        <h2>My Calendar</h2>
+                        <button class="today-btn" type="button" onclick="goToToday()">Today</button>
+                    </div>
+
+                    <div class="calendar-card">
+                        <div class="calendar-header">
+                            <button class="calendar-arrow" type="button" onclick="previousMonth()">
+                                <i class="fa-solid fa-chevron-left"></i>
+                            </button>
+
+                            <h3 id="calendar-month">December 2026</h3>
+
+                            <button class="calendar-arrow" type="button" onclick="nextMonth()">
+                                <i class="fa-solid fa-chevron-right"></i>
+                            </button>
+                        </div>
+
+                        <div class="calendar-grid" id="calendar-grid">
+                            <span>Mon</span>
+                            <span>Tue</span>
+                            <span>Wed</span>
+                            <span>Thu</span>
+                            <span>Fri</span>
+                            <span>Sat</span>
+                            <span>Sun</span>
+                            
+                        </div>
+                    </div>
+                </section>
+
+
+            </main>
+
+        </div>
+
+        <script src="script.js"></script>
+        <script src="script_yelena.js"></script>
+
+    </body>
+
+
+
+
+
+
+
+
+
+
+
+
+
+</html>

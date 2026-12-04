@@ -116,7 +116,7 @@ function cancelledList() {
 /* ---------- 3. PARTS SHARED BY EVERY PAGE ---------- */
 
 function makeHeader() {
-  let signIn = `<a href="history.html" onclick="localStorage.clear()">Sign In</a>`;
+  let signIn = `<a href="sign_in.html" onclick="localStorage.clear()">Sign In</a>`;
   let avatar = "";
 
   if (accountPages.includes(page)) {
@@ -127,7 +127,7 @@ function makeHeader() {
   return `
     <div class="header">
       <div class="header-in">
-        <a class="logo" href="index.html">HOPE</a>
+        <a class="logo" href="index.html">Hope</a>
         <div class="menu">
           <a href="about.html" class="${page === 'about' ? 'on' : ''}">About Us</a>
           <a href="programs.html" class="${page === 'programs' ? 'on' : ''}">Programs</a>

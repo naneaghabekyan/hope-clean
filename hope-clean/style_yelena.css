@@ -1,0 +1,761 @@
+* { box-sizing: border-box; margin: 0; }
+
+body {
+    font-family: "Nunito", system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1;
+}
+
+/*mutqi ej*/
+.login-container {
+    min-height: calc(100vh - 70px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 80px;
+    padding: 40px 5%;
+}
+
+.login-card {
+    width: 480px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 28px;
+    padding: 36px;
+    box-shadow: 0 10px 30px #2d78b824;
+}
+
+.login-logo {
+    width: 120px;
+    height: 120px;
+    object-fit: contain;
+    margin: 0 auto 20px;
+}
+
+.login-card h1 {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 24px;
+}
+
+
+.login-tabs {
+    display: flex;
+    background: var(--bg);
+    border-radius: 12px;
+    padding: 5px;
+    margin-bottom: 24px;
+}
+
+.login-tabs button {
+    flex: 1;
+    border: none;
+    padding: 10px;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--navy);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.login-tabs button.active {
+    background: #fff;
+    color: var(--blue);
+    box-shadow: 0 2px 8px #14304f15;
+}
+
+
+.login-form label {
+    margin: 14px 0 6px;
+}
+
+.login-form input {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.login-form input:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px #2d78b820;
+}
+
+.login-submit {
+    width: 100%;
+    margin-top: 24px;
+    padding: 13px;
+    border: none;
+    border-radius: 999px;
+    background: var(--blue);
+    color: #fff;
+    font: inherit;
+    font-weight: 800;
+    cursor: pointer;
+    transition: filter 0.2s;
+}
+
+.login-submit:hover {
+    filter: brightness(1.1);
+}
+
+.signup-text {
+    text-align: center;
+    margin-top: 22px;
+    font-size: 0.9rem;
+}
+
+.signup-text a {
+    color: var(--blue);
+    font-weight: 800;
+}
+
+.signup-text a:hover {
+    text-decoration: underline;
+}
+
+
+/*grancman ej*/
+.signup-container{
+    min-height: calc(100vh - 70px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 5%;
+}
+
+.signup-card{
+    width: 800px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 28px;
+    padding: 36px;
+    box-shadow: 0 10px 30px #2d78b824;
+}
+
+.signup-logo {
+    display: block;
+    width: 120px;
+    height: 120px;
+    object-fit: contain;
+    margin: 0 auto 20px;
+}
+
+.signup-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;/*stexcum e 2 havasar laynutyamb syunakner*/
+    gap: 24px;
+}
+
+.signup-left, .signup-right {
+    display: flex;
+    flex-direction: column; /*syunaki ne8rsum dashtery uxxahayac en*/
+}
+
+.signup-card h1{
+    text-align: center;
+    font-size: 2rem; /*1rem=16px*/
+    margin-bottom: 24px; /*artaqin taracq ve8nag8i tak*/
+}
+
+.signup-tabs {
+    display: flex;
+    background: var(--bg);
+    border-radius: 12px;
+    padding: 5px;
+    margin-bottom: 24px;
+}
+
+.signup-tabs button {
+    flex: 1;
+    border: none;
+    padding: 10px;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--navy);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.signup-tabs button.active {
+    background: #fff;
+    color: var(--blue);
+    box-shadow: 0 2px 8px #14304f15;
+}
+
+.signup-left label, .signup-right label {
+    margin: 12px 0 6px;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.signup-left input, .signup-right input{
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    outline: none;
+    font: inherit;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.signup-left input:focus, .signup-right input:focus{/*erb dashti v8a clik enq anum et vaxta aktivanwum*/
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px #2d78b820;
+}
+
+.password-hint{
+    font-size: 0.8rem;
+    color: #6b7280;
+    line-height: 1.4;
+    margin-top: 6px;
+}
+
+.signup-submit {
+    width: 100%;
+    margin-top: 24px;
+    padding: 13px;
+    border: none;
+    border-radius: 999px;
+    background: var(--blue);
+    color: #fff;
+    font: inherit;
+    font-weight: 800;
+    cursor: pointer;
+    transition: filter 0.2s;
+}
+
+.signup-submit:hover{
+    filter: brightness(1.1);/*e8b muky v8en enq pahum paycaranuma*/
+}
+
+.login-text{
+    text-align: center;
+    margin-top: 22px;
+    font-size: 0.9rem;
+}
+
+.login-text a{
+    color: var(--blue);
+    font-weight: 800;
+}
+
+.login-text a:hover{
+    text-decoration: underline;
+}
+
+.terms {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-top: 30px;
+    font-size: 0.85rem;
+    line-height: 1,5;
+}
+
+.terms input {
+    width: auto;
+    margin-top: 1px;
+    accent-color: var(--blue);/*vor nshum enq darnuma kapuyt vo8 menq sahmanel einq*/
+    cursor: pointer;
+}
+
+.terms a {
+    color: var(--blue);
+    font-weight: 700;
+}
+
+.terms a:hover {/*hovery henc nra hamara vor muky pahes vren inch vor ban lini*/
+    text-decoration: underline;
+}
+
+/*անցումների անիմացա, որ սահուն լինի մուտքի ու գրանցման էջերի մեջ անցումները*/
+@view-transition {
+    navigation: auto;
+}
+
+.login-card {
+    view-transition-name: auth-card;
+}
+
+.signup-card {
+    view-transition-name: auth-card;
+}
+
+.login-tabs button.active,
+.signup-tabs button.active {
+    view-transition-name: active-tab;
+}
+
+::view-transition-group(auth-card),
+::view-transition-group(active-tab) {
+    animation-duration: 1.2s;
+    animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* profile ej */
+
+/* yndhanur dasavorutyun */
+.profile-layout {
+    display: flex;
+    gap: 24px;
+    padding: 30px 2%;
+    align-items: flex-start;
+}
+
+.profile-sidebar {
+    width: 220px;
+    flex-shrink: 0;
+}
+
+.sidebar-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;  /*es ereq haty iconneri hamar a*/
+    padding: 12px 16px;
+    text-decoration: none;
+    color: var(--dark);
+    border-radius: 10px;
+    font-weight: 700;
+    transition: 0.3s;  /* տեսողական փոփոխությունները դարձնում է սահուն՝ 0.3 վայրկյանում*/
+}
+
+.sidebar-link i {
+    width: 22px;
+    font-size: 18px;
+}
+
+.sidebar-link.active {
+    color: var(--blue);
+    background-color: var(--header);
+}
+
+.sidebar-link:hover { /*muky vren paheluc yndgcvuma vonc aktivy*/
+    color: var(--blue);
+}
+
+.sidebar-divider {
+    height: 1px;
+    background-color: var(--dark);
+    margin: 10px 0;
+}
+
+/* արդեն հիմնական մասի պրոֆիլի հատվածը */
+.user-profile-card {
+    width: 900px;
+    flex-shrink: 0;
+    box-sizing: border-box;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+
+    padding: 25px;
+    background-color: white;
+    border-radius: 16px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+}
+
+.user-profile-info {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+/* նկարը */
+.profile-picture {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover; /*նկարը լրացնում է սահմանված չափերը՝ պահպանելով համամասնությունները։ Անհրաժեշտության դեպքում եզրերից մի փոքր հատված կարող է կտրվել։*/
+    flex-shrink: 0; /*թույլ չի տալիս Flexbox-ին փոքրացնել նկարը*/
+}
+
+/* Օգտատիրոջ տվյալների հատված */
+.user-details {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+
+.user-details h1 {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--dark);
+    margin: 0;
+}
+
+.user-details p {
+    display: flex;
+    align-items: center;
+    gap: 8px; /*iconneri hamar*/
+    font-size: 14px;
+    color: var(--dark);
+    margin: 0;
+}
+
+.user-description {
+    margin-top: 8px !important;
+    color: #777 !important;
+}
+
+/* իկօններ */
+.user-details p i {
+    width: 20px;
+    flex-shrink: 0;
+    color: var(--blue);
+    font-size: 15px;
+}
+
+.edit-profile-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 10px 16px;
+    background: transparent;
+    border: none;
+
+    color: var(--dark);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.edit-profile-btn i {
+    color: var(--blue);
+    font-size: 15px;
+}
+
+.edit-profile-btn:hover {
+    color: var(--blue);
+}
+
+/* պրոֆիլի էջի նավիգացիոն վահանակ */
+.profile-tabs {
+    width: 900px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+
+    padding: 8px;
+    margin-top: 18px;
+
+    background-color: white;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+}
+
+/* նավիգացիայի կոճակներ */
+.profile-tab {
+    flex: 1;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    padding: 12px 10px;
+
+    text-decoration: none;
+    color: var(--navy);
+
+    font-size: 14px;
+    font-weight: 700;
+
+    border-radius: 9px;
+    transition: 0.3s;
+}
+
+
+.profile-tab i {
+    color: var(--blue);
+    font-size: 17px;
+}
+
+
+.profile-tab.active {
+    background-color: var(--blue);
+    color: white;
+}
+
+.profile-tab.active i {
+    color: white;
+}
+
+
+.profile-tab:not(.active):hover {
+    background-color: var(--bg);
+}
+
+/* Overview բաժին */
+.overview-section {
+    width: 900px;
+    margin-top: 30px;
+}
+
+.overview-section h2 {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--dark);
+    margin-bottom: 18px;
+}
+
+/* Վիճակագրական քարտերի դասավորություն */
+.overview-cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+/* Յուրաքանչյուր քարտ */
+.overview-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    padding: 20px;
+
+    background-color: white;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+
+    transition: 0.3s;
+}
+
+.overview-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 16px rgba(45, 120, 184, 0.12);
+}
+
+.overview-icon {
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: var(--bg);
+    border-radius: 12px;
+}
+
+.overview-icon i {
+    color: var(--blue);
+    font-size: 22px;
+}
+
+/* Քարտի տեքստեր */
+.overview-info {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.overview-info h3 {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--navy);
+}
+
+.overview-info p {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--dark);
+}
+
+.overview-info p span {
+    font-size: 13px;
+    font-weight: 600;
+    color: #777;
+}
+
+
+/* Վերջին գործողություններ */
+.recent-activities {
+    width: 100%;
+    margin-top: 30px;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.section-header h2 {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--dark);
+}
+
+.section-header a {
+    color: var(--blue);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.activity-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 20px;
+    margin-bottom: 12px;
+    background-color: white;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+}
+
+.activity-info h3 {
+    font-size: 16px;
+    color: var(--dark);
+    margin-bottom: 10px;
+}
+
+.activity-info p {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: #777;
+}
+
+.activity-info p i {
+    color: var(--blue);
+}
+
+.activity-status {
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.activity-status.completed {
+    background-color: #e5f6ed;
+    color: #26945c;
+}
+
+.activity-status.ongoing {
+    background-color: #e8f1fc;
+    color: var(--blue);
+}
+
+
+
+
+
+
+/* Օրացույցի հիմնական բաժին */
+.calendar-section {
+    width: 100%;
+    margin-top: 30px;
+}
+
+/* Օրացույցի վերնամաս */
+.calendar-card {
+    width: 100%;
+    padding: 24px;
+    background-color: white;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+}
+
+/* Ամսվա անվանումը և սլաքները */
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.calendar-header h3 {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--dark);
+}
+
+.calendar-arrow,
+.today-btn {
+    border: none;
+    background-color: var(--bg);
+    color: var(--blue);
+    border-radius: 8px;
+    padding: 9px 12px;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.calendar-arrow:hover,
+.today-btn:hover {
+    background-color: var(--header);
+}
+
+/* Օրերի ցանց */
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 10px;
+    text-align: center;
+}
+
+.calendar-grid span {
+    min-height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    font-size: 14px;
+    color: var(--dark);
+}
+
+/* Շաբաթվա օրերի անվանումներ */
+.calendar-grid span:nth-child(-n+7) {
+    font-weight: 800;
+    color: var(--blue);
+    background-color: var(--bg);
+}
+
+/* Միջոցառում ունեցող օրեր */
+.calendar-grid .event-day {
+    background-color: var(--blue);
+    color: white;
+    font-weight: 800;
+}
+
+/* Նախորդ ամսվա դատարկ օր */
+.calendar-grid .empty-day {
+    background-color: transparent;
+}
+
+.calendar-grid .today {
+    background-color: var(--blue);
+    color: white;
+    font-weight: 800;
+    border-radius: 50%;
+}
