@@ -538,7 +538,11 @@ function saveSettings() {
 /* ---------- 11. START: build the shared parts and run the page ---------- */
 
 document.getElementById("header").innerHTML = makeHeader();
-document.getElementById("footer").innerHTML = makeFooter(document.getElementById("footer").className === "light");
+const footer = document.getElementById("footer");
+
+if (footer) {
+    footer.innerHTML = makeFooter(footer.className === "light");
+}
 if (document.getElementById("cta") !== null) {
   document.getElementById("cta").innerHTML = makeCta();
 }
