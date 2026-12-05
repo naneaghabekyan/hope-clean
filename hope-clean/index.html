@@ -39,10 +39,9 @@
         <button class="tab" onclick="showCategory(this, 'emergency')"><i class="bi bi-bandaid"></i>Emergency Relief</button>
       </div>
       <div class="slider-area">
-        <button class="arrow arrow-left" onclick="slide(-431)"><i class="bi bi-arrow-left"></i></button>
+        <button class="arrow arrow-left" onclick="slide(-431,'slider')"><i class="bi bi-arrow-left"></i></button>
         <div class="slider" id="slider"></div>
-        <button class="arrow arrow-right" onclick="slide(431)"><i class="bi bi-arrow-right"></i></button>
-        <div class="dots"><span class="on"></span><span></span><span></span><span></span></div>
+        <button class="arrow arrow-right" onclick="slide(431,'slider')"><i class="bi bi-arrow-right"></i></button>
       </div>
     </div>
 
@@ -69,14 +68,14 @@
       </div>
       <div class="row voices">
         <h2>VOICES OF HOPE</h2>
-        <div><button class="arrow" style="position:static; margin-left:12px;"><i class="bi bi-arrow-left"></i></button><button class="arrow" style="position:static; margin-left:12px;"><i class="bi bi-arrow-right"></i></button></div>
+        <div><button class="arrow" style="position:static; margin-left:12px;"  onclick="slide(-431)"><i class="bi bi-arrow-left"></i></button><button class="arrow" style="position:static; margin-left:12px;"  onclick="slide(431)"><i class="bi bi-arrow-right"></i></button></div>
       </div>
-      <div class="quotes">
+      <div class="quotes" id="slider">
         <div class="quote"><span class="avatar">AS</span>
           <div><p>“Volunteering with Hope has been one of the most meaningful experiences in my life. I’ve met inspiring people and seen how real change happens.”</p><b>Ani S.</b><small>Volunteer</small></div>
           <span class="quote-mark">”</span></div>
         <div class="quote"><span class="avatar">KM</span>
-          <div><p>“It gives me great joy to support an organization that truly makes a difference in people’s lives. Hope brings transparency and real impact.”</p><b>Karen M.</b><small>Donor</small></div>
+          <div><p>“It gives me great joy to support an organization that makes a difference in people’s lives. Hope brings transparency and real impact.”</p><b>Karen M.</b><small>Donor</small></div>
           <span class="quote-mark">”</span></div>
       </div>
     </div>

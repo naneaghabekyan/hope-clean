@@ -68,7 +68,7 @@ const monthly = [
 /* ---------- 2. SMALL HELPERS ---------- */
 
 const page = document.body.id;     // which page is open: "home", "about", ...
-const accountPages = ["history", "monthly", "manage", "settings", "profile","login","signup"];
+const accountPages = ["history", "monthly", "manage", "settings", "profile"];
 
 // Reads the value from the address: "program.html?id=food" gives "food"
 function getValue() {
@@ -116,12 +116,23 @@ function cancelledList() {
 /* ---------- 3. PARTS SHARED BY EVERY PAGE ---------- */
 
 function makeHeader() {
-  let signIn = `<a href="sign_in.html" class="${page === 'login' ? 'on' : ''}" >Sign In</a>`;
+  let signIn = `<a href="sign_in.html" class="${page === 'login' || page === 'signup' ? 'on' : ''}" >Sign In</a>`;
   let avatar = "";
 
   if (accountPages.includes(page)) {
     signIn = "";
-    avatar = `<div class="who"><span class="avatar"><i class="bi bi-person"></i></span> <i class="bi bi-chevron-down"></i></div>`;
+    avatar = `
+    <details class="who-profile">
+        <summary>
+            <span class="avatar"><i class="bi bi-person"></i></span>
+            <i class="bi bi-chevron-down"></i>
+        </summary>
+
+        <div class="profile-menu">
+            <a href="profile.html">Profile</a>
+            <a href="index.html">Log out</a>
+        </div>
+    </details>`;
   }
 
   return `
@@ -269,8 +280,8 @@ function drawHomeCards(category) {
   document.getElementById("slider").scrollLeft = 0;
 }
 
-function slide(distance) {                     // called by the arrows
-  document.getElementById("slider").scrollLeft += distance;
+function slide(distance,id) {                     // called by the arrows
+  document.getElementById(id).scrollLeft += distance;
 }
 
 

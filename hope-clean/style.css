@@ -135,9 +135,7 @@ select option {
 .arrow { position: absolute; top: 230px; width: 40px; height: 40px; border-radius: 50%; background: var(--white); border: 1px solid var(--line); color: var(--blue); cursor: pointer; }
 .arrow-left { left: -54px; }
 .arrow-right { right: -54px; }
-.dots { margin-top: 26px; text-align: center; }
-.dots span { display: inline-block; width: 7px; height: 7px; margin: 0 4px; border-radius: 50%; background: #c9def2; }
-.dots .on { background: var(--blue); }
+
 
 .card { flex: none; width: 398px; height: 491px; padding: 12px; background: var(--white); border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--shadow); }
 .card img { width: 100%; height: 204px; object-fit: cover; border-radius: 12px; }
@@ -342,6 +340,21 @@ textarea { height: 117px; padding: 12px 14px; }
 .dash { display: flex; justify-content: center; gap: 26px; padding: 72px 0 70px; }
 .side { width: 259px; height: 587px; padding: 20px 16px; background: var(--white); border: 1px solid var(--line); border-radius: 22px; }
 .side-request { width: 259px; height: 587px; padding: 20px 16px; background: var(--white); border: 1px solid var(--line); }
+.who-profile { position: relative; display: block; padding: 0; margin: 0; font-size: 12px; background: var(--header); border-color: var(--header);}
+
+.who-profile summary { display: flex; align-items: center; gap: 10px; padding: 0; cursor: pointer; list-style: none; }
+.who-profile summary::-webkit-details-marker { display: none; }
+.who-profile summary::after { display: none !important; }
+
+.who-profile .avatar { width: 38px; height: 38px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: #dceeff; color: #2879bd; }
+.who-profile .avatar i { font-size: 19px; color: #2879bd; }
+.who-profile summary > i { font-size: 14px; color: #2879bd; }
+
+.profile-menu { display: none; position: absolute; top: 48px; right: -20px; width: 150px; padding: 8px; flex-direction: column; background: var(--white); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.12); z-index: 1000; }
+.who-profile[open] .profile-menu { display: flex; }
+
+.profile-menu a { display: block; width: 100%; padding: 10px; color: var(--dark); text-decoration: none; border-radius: 7px; }
+.profile-menu a:hover { background: var(--bg); }
 .who { display: flex; align-items: center; gap: 14px; padding: 26px 4px 26px; font-size: 12px; }
 .who .avatar { width: 38px; height: 38px; line-height: 38px; }
 .who b { display: block; font-size: 15px; color: var(--dark); }
