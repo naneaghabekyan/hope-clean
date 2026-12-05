@@ -26,11 +26,31 @@
         <div class="step"><span>1</span>Payment details</div>
         <div class="indent">
           <label style="margin-top:0;">Card number</label>
-          <div class="field right"><input id="card" placeholder="0000 0000 0000 0000"><i class="bi bi-credit-card"></i></div>
-          <div class="two-columns" style="gap:0 26px;">
-            <div class="half"><label>Expiry date</label><div class="field right"><input id="expiry" placeholder="MM / YY"><i class="bi bi-calendar3"></i></div></div>
-            <div class="half"><label>CVV / CVC</label><div class="field right"><input id="cvv" placeholder="123"><i class="bi bi-eye"></i></div></div>
+          <div class="field right">
+            <input id="card" placeholder="0000 0000 0000 0000" oninput="this.value=this.value.replace(/\D/g,'').slice(0,16)" onblur="emptyCheck('card','card-note')">
+            <small class="count bad" id="card-note"></small>
+            <i class="bi bi-credit-card"></i>
           </div>
+
+          <div class="two-columns" style="gap:0 26px;">
+            <div class="half">
+              <label>Expiry date</label>
+              <div class="field right">
+                <input id="expiry" placeholder="MM / YY" oninput="formatExpiry(this)" onblur="emptyCheck('expiry','expiry-note')">
+                <i class="bi bi-calendar3"></i>
+                <small class="count bad" id="expiry-note"></small>
+              </div>
+            </div>
+            <div class="half">
+              <label>CVV / CVC</label>
+              <div class="field right">
+                <input id="cvv" placeholder="123" oninput="this.value=this.value.replace(/\D/g,'').slice(0,4)" onblur="emptyCheck('cvv','cvv-note')">
+                <i class="bi bi-eye"></i>
+                <small class="count bad" id="cvv-note"></small>
+              </div>
+            </div>
+          </div>
+
           <a class="btn btn-wide pay-big" onclick="pay()">Donate <span id="pay-amount">$100</span> <i class="bi bi-arrow-right"></i></a>
           <div class="logos">
             <span>VISA</span>

@@ -32,6 +32,7 @@
         <div class="step"><span>2</span>Choose a program</div>
         <div class="indent">
           <select id="program"></select>   <!-- the options are made by script.js -->
+          
           <!-- Clicking a photo opens that program's page -->
           <div class="thumbs">
             <a class="thumb" href="program.html?id=after-school"><img src="images/education.jpg" alt=""><b>Education program</b><small>Support learning and development for children</small></a>
@@ -51,10 +52,25 @@
         <div class="step"><span>4</span>Your details</div>
         <div class="indent">
           <div class="two-columns">
-            <div class="half"><label style="margin-top:0;">First name *</label><input id="first" placeholder="Enter first name"></div>
-            <div class="half"><label style="margin-top:0;">Last name *</label><input id="last" placeholder="Enter last name"></div>
-            <div class="half"><label>Email *</label><input id="email" placeholder="example@gmail.com"></div>
-            <div class="half"><label>Phone</label><input placeholder="+374 00 000 000"></div>
+            <div class="half">
+              <label style="margin-top:0;">First name *</label>
+              <input id="first" placeholder="Enter first name" onblur="emptyCheck('first','first-note')">
+              <small class="count bad" id="first-note"></small>
+            </div>
+            <div class="half">
+              <label style="margin-top:0;">Last name *</label>
+              <input id="last" placeholder="Enter last name" onblur="emptyCheck('last','last-note')">
+              <small class="count bad" id="last-note"></small>
+            </div>
+            <div class="half">
+              <label>Email *</label>
+              <input id="email" placeholder="example@gmail.com" onblur="emptyCheck('email','email-note')">
+              <small class="count bad" id="email-note"></small>
+            </div>
+            <div class="half">
+              <label>Phone</label>
+              <input id="phone" placeholder="+374 00 000 000">
+            </div>
           </div>
           <label class="check"><input type="checkbox"> Keep me updated by email about this program and its progress.</label>
           <button class="btn btn-wide" style="height:52px;" onclick="continueToPayment()">Continue</button>

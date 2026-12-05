@@ -394,139 +394,21 @@ textarea { height: 117px; padding: 12px 14px; }
 
 /* ---------- REQUEST PAGE ---------- */
 
-.request-layout {
-    display: flex;
-    width: 100%;
-    min-height: 650px;
-    padding: 0;
-    gap: 40px;
-}
-
-/* Sidebar */
-
-.side-request {
-    flex: none;
-    width: 259px;
-    min-height: 650px;
-    padding: 40px 16px;
-    background: var(--white);
-    border-right: 1px solid var(--line);
-}
-
-.side-request > a {
-    display: block;
-    height: 52px;
-    line-height: 52px;
-    margin-bottom: 8px;
-    padding: 0 12px;
-    font-size: 15px;
-    font-weight: 600;
-    color: var(--dark);
-}
-
-.side-request a i {
-    margin-right: 14px;
-    font-size: 20px;
-    vertical-align: middle;
-}
-
-.side-request a.current {
-    background: var(--bg);
-    color: var(--blue);
-    font-weight: 800;
-}
-
-/* Content */
-
-.request-content {
-    flex: 1;
-    min-width: 0;
-    padding: 45px 50px 60px 0;
-}
-
-.request-content h1 {
-    margin-bottom: 6px;
-    font-size: 30px;
-}
-
-.request-content .sub {
-    margin-bottom: 32px;
-    font-size: 17px;
-}
-
-/* Form */
-
-.request-form {
-    display: flex;
-    flex-direction: column;
-    gap: 22px;
-    max-width: 850px;
-}
-
-.request-group {
-    display: flex;
-    flex-direction: column;
-    gap: 9px;
-}
-
-.request-group label {
-    font-size: 15px;
-    font-weight: 800;
-    color: var(--dark);
-}
-
-.request-group input,
-.request-group select,
-.request-group textarea {
-    width: 100%;
-    padding: 13px 15px;
-    background: var(--white);
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    outline: none;
-    font-family: inherit;
-    font-size: 14px;
-    color: var(--dark);
-}
-
-.request-group input,
-.request-group select {
-    height: 48px;
-}
-
-.request-group textarea {
-    min-height: 130px;
-    resize: vertical;
-}
-
-.request-group input:focus,
-.request-group select:focus,
-.request-group textarea:focus {
-    border-color: var(--blue);
-}
-
-.request-group input::placeholder,
-.request-group textarea::placeholder {
-    color: #9aaabd;
-}
-
-/* Button */
-
-.request-submit {
-    align-self: flex-start;
-    min-width: 160px;
-    height: 48px;
-    padding: 0 24px;
-    background: var(--blue);
-    border: none;
-    border-radius: 10px;
-    color: var(--white);
-    font-family: inherit;
-    font-size: 15px;
-    font-weight: 800;
+.request-form { flex: 1; padding: 60px 0; }
+.request-box { width: 820px; margin: 0 auto 40px; padding: 34px; }
+.request-box h2 { margin-bottom: 10px; font-size: 30px; }
+.hint { margin: -2px 0 8px; font-size: 13px; }
+.request-box textarea { height: 160px; }
+.request-row { display: flex; gap: 16px; }
+.request-row > div { flex: 1; }
+.count { display: block; margin-top: 6px; font-size: 13px; text-align: right; }
+.count.bad { color: #c0392b; }
+.request-buttons { margin-top: 28px; text-align: right; }
+.thanks-btn {
+    background: var(--blue); color: var(--white); border: 1px solid var(--blue); border-radius: 30px; font-size: 16px; font-weight: 800;
     cursor: pointer;
-}
-
-.request-submit:hover {
-    background: var(--dark);
+    display: inline-block;
+    padding: 8px 18px;
+    font-size: 14px;
+    margin-top: 20px;
 }
