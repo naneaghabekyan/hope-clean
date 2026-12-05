@@ -16,13 +16,20 @@
     <div class="circle" style="left:-90px; top:-50px; width:350px; height:300px; background:#d7eaff;"></div>
     <div class="box dash">
       <div class="side" id="sidebar"></div>   <!-- the menu is built by script.js -->
-      <div class="panel">
-        <div class="row">
-          <div><h1>Donation history</h1><p class="sub">Here you can see all of your donations.</p></div>
-          <select class="sort" onchange="sortRows(this)"><option value="new">Newest first</option><option value="old">Oldest first</option></select>
-        </div>
-        <div class="table">
-          <div class="table-row table-head"><div class="c1">Date</div><div class="c2" style="font-size:14px;">Program</div><div class="c3">Type</div><div class="c4">Amount</div><div class="c5"></div></div>
+      
+        <div class="panel">
+          <div class="row">
+            <div>
+              <h1>Donation history</h1><p class="sub">Here you can see all of your donations.</p></div>
+              <select class="sort" onchange="sortRows(this)"><option value="new">Newest first</option><option value="old">Oldest first</option></select>
+            </div>
+            <div class="table">
+              <div class="table-row table-head">
+                <div class="c1">Date</div>
+                <div class="c2" style="font-size:14px;">Program</div>
+                <div class="c3">Type</div><div class="c4">Amount</div>
+                <div class="c5"></div>
+              </div>
           <div id="rows"></div>   <!-- the rows are made by script.js -->
         </div>
       </div>

@@ -68,7 +68,7 @@ const monthly = [
 /* ---------- 2. SMALL HELPERS ---------- */
 
 const page = document.body.id;     // which page is open: "home", "about", ...
-const accountPages = ["history", "monthly", "manage", "settings"];
+const accountPages = ["history", "monthly", "manage", "settings", "profile"];
 
 // Reads the value from the address: "program.html?id=food" gives "food"
 function getValue() {
@@ -116,7 +116,7 @@ function cancelledList() {
 /* ---------- 3. PARTS SHARED BY EVERY PAGE ---------- */
 
 function makeHeader() {
-  let signIn = `<a href="sign_in.html" onclick="localStorage.clear()">Sign In</a>`;
+  let signIn = `<a href="sign_in.html" class="${page === 'login' ? 'on' : ''}" >Sign In</a>`;
   let avatar = "";
 
   if (accountPages.includes(page)) {
@@ -214,7 +214,7 @@ function makeSidebar() {
     { id: "monthly", href: "monthly.html", icon: "bi-calendar3", text: "Monthly donations" },
     { id: "settings", href: "settings.html", icon: "bi-gear", text: "Settings" }
   ];
-  let html = `<div class="who"><span class="avatar">AM</span><div>anna@gmail.com</div></div>`; //ավելացնել լինկ դեպի պռոֆիլ
+  let html = `<div class="who"><a href="profile.html"><span class="avatar">AM</span></a><div>Anna Manukyan</div></div>`; //ավելացնել լինկ դեպի պռոֆիլ
   for (let i = 0; i < links.length; i++) {
     const link = links[i];
     let attributes = "";
@@ -534,6 +534,26 @@ function saveSettings() {
   alert("Your changes were saved.");
 }
 
+/*-----------Project Request-----------*/
+function makeSidebarRequest() {
+  let active = page;
+  
+  const links = [
+    { id: "details", href: "details.html", icon: "bi bi-info-circle", text: "Details" },
+    { id: "sollution", href: "sollution.html", icon: "bi bi-lightbulb", text: "Sollution" },
+    { id: "contacts", href: "contacts.html", icon: "bi bi-telephone", text: "Contacts" }
+  ];
+  let html = "";
+  for (let i = 0; i < links.length; i++) {
+    const link = links[i];
+    let attributes = "";
+    { attributes += ` href="${link.href}"`; }       // no href = no link yet
+    if (link.id === active) { attributes += ` class="current"`; }
+    if (link.id === "settings") { html += `<hr>`; }
+    html += `<a${attributes}><i class="bi ${link.icon}"></i>${link.text}</a>`;
+  }
+  return html;
+}
 
 /* ---------- 11. START: build the shared parts and run the page ---------- */
 
@@ -544,6 +564,9 @@ if (document.getElementById("cta") !== null) {
 }
 if (document.getElementById("sidebar") !== null) {
   document.getElementById("sidebar").innerHTML = makeSidebar();
+}
+if (document.getElementById("sidebar-request") !== null) {
+  document.getElementById("sidebar-request").innerHTML = makeSidebarRequest();
 }
 
 if (page === "home") { drawHomeCards("education"); }

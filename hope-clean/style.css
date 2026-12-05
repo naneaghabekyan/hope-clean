@@ -72,8 +72,8 @@ select option {
 
 /* ---------- 3. HEADER, CALL-TO-ACTION BAND, FOOTER ---------- */
 
-.header { height: 88px; background: var(--header); }
-.header-in { display: flex; justify-content: space-between; align-items: center; width: 1310px; height: 88px; margin: 0 auto; }
+.header { height: 70px; background: var(--header); }
+.header-in { display: flex; justify-content: space-between; align-items: center; width: 1310px; height: 70px; margin: 0 auto; }
 .logo { font-size: 26px; font-weight: 800; color: var(--dark); }
 .menu { display: flex; align-items: center; gap: 38px; font-weight: 700; color: var(--dark); }
 .on { color: var(--blue); }
@@ -341,6 +341,7 @@ textarea { height: 117px; padding: 12px 14px; }
 
 .dash { display: flex; justify-content: center; gap: 26px; padding: 72px 0 70px; }
 .side { width: 259px; height: 587px; padding: 20px 16px; background: var(--white); border: 1px solid var(--line); border-radius: 22px; }
+.side-request { width: 259px; height: 587px; padding: 20px 16px; background: var(--white); border: 1px solid var(--line); }
 .who { display: flex; align-items: center; gap: 14px; padding: 26px 4px 26px; font-size: 12px; }
 .who .avatar { width: 38px; height: 38px; line-height: 38px; }
 .who b { display: block; font-size: 15px; color: var(--dark); }
@@ -387,3 +388,145 @@ textarea { height: 117px; padding: 12px 14px; }
 .section h2 { font-size: 20px; }
 .section p { margin-bottom: 14px; font-size: 15px; }
 .flag { position: absolute; left: 14px; top: 16px; width: 22px; height: 15px; background: linear-gradient(#d90012 33%, #0033a0 33%, #0033a0 66%, #f2a800 66%); }
+
+
+
+
+/* ---------- REQUEST PAGE ---------- */
+
+.request-layout {
+    display: flex;
+    width: 100%;
+    min-height: 650px;
+    padding: 0;
+    gap: 40px;
+}
+
+/* Sidebar */
+
+.side-request {
+    flex: none;
+    width: 259px;
+    min-height: 650px;
+    padding: 40px 16px;
+    background: var(--white);
+    border-right: 1px solid var(--line);
+}
+
+.side-request > a {
+    display: block;
+    height: 52px;
+    line-height: 52px;
+    margin-bottom: 8px;
+    padding: 0 12px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--dark);
+}
+
+.side-request a i {
+    margin-right: 14px;
+    font-size: 20px;
+    vertical-align: middle;
+}
+
+.side-request a.current {
+    background: var(--bg);
+    color: var(--blue);
+    font-weight: 800;
+}
+
+/* Content */
+
+.request-content {
+    flex: 1;
+    min-width: 0;
+    padding: 45px 50px 60px 0;
+}
+
+.request-content h1 {
+    margin-bottom: 6px;
+    font-size: 30px;
+}
+
+.request-content .sub {
+    margin-bottom: 32px;
+    font-size: 17px;
+}
+
+/* Form */
+
+.request-form {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    max-width: 850px;
+}
+
+.request-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.request-group label {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--dark);
+}
+
+.request-group input,
+.request-group select,
+.request-group textarea {
+    width: 100%;
+    padding: 13px 15px;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    outline: none;
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--dark);
+}
+
+.request-group input,
+.request-group select {
+    height: 48px;
+}
+
+.request-group textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+.request-group input:focus,
+.request-group select:focus,
+.request-group textarea:focus {
+    border-color: var(--blue);
+}
+
+.request-group input::placeholder,
+.request-group textarea::placeholder {
+    color: #9aaabd;
+}
+
+/* Button */
+
+.request-submit {
+    align-self: flex-start;
+    min-width: 160px;
+    height: 48px;
+    padding: 0 24px;
+    background: var(--blue);
+    border: none;
+    border-radius: 10px;
+    color: var(--white);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.request-submit:hover {
+    background: var(--dark);
+}
