@@ -61,24 +61,46 @@ sidebarLinks.forEach(link => {
 });
 
 
-const profileTab = document.querySelectorAll(".profile-tab");
+// const profileTab = document.querySelectorAll(".profile-tab");
 
-profileTab.forEach(link => {
-    link.addEventListener("click", function() {
+// profileTab.forEach(link => {
+//     link.addEventListener("click", function() {
 
-        // Հեռացնում ենք active դասը բոլոր հղումներից
-        profileTab.forEach(item => {
-            item.classList.remove("active");
-        });
+//         // Հեռացնում ենք active դասը բոլոր հղումներից
+//         profileTab.forEach(item => {
+//             item.classList.remove("active");
+//         });
 
-        // Ավելացնում ենք active դասը սեղմված հղմանը
-        this.classList.add("active");
-    });
-});
+//         // Ավելացնում ենք active դասը սեղմված հղմանը
+//         this.classList.add("active");
+//     });
+// });
 
 
 
 //օրացույց
+
+//զանգված իվենթների համար, որ հետո ավելացնեմ օրացույցում
+const volunteerEvents = [
+    {
+        date: "2026-12-05",
+        title: "Tree Planting",
+        description: "Plant trees in Dilijan",
+        time: "10:00 AM - 13:00 PM"
+    },
+    {
+        date: "2026-12-12",
+        title: "Food Distribution",
+        description: "Help distribute food to families",
+        time: "12:00 PM - 15:00 PM"
+    },
+    {
+        date: "2026-12-20",
+        title: "Community Cleanup",
+        description: "Clean up the local park",
+        time: "09:00 AM - 12:00 PM"
+    }
+];
 
 // Գտնում ենք օրացույցի HTML տարրերը
 const calendarMonth = document.getElementById("calendar-month");
@@ -87,10 +109,8 @@ const calendarGrid = document.getElementById("calendar-grid");
 console.log("calendarMonth:", calendarMonth);
 console.log("calendarGrid:", calendarGrid);
 
-// Պահում ենք ցուցադրվող տարին և ամիսը
 let currentDate = new Date(2026, 11, 1);
 
-// Ամսվա անունների ցանկ
 const monthNames = [
     "January", "February", "March", "April",
     "May", "June", "July", "August",
@@ -136,23 +156,36 @@ function renderCalendar() {
 
     // Ստեղծում ենք ամսվա բոլոր օրերը
     for (let day = 1; day <= daysInMonth; day++) {
+    const dayElement = document.createElement("span");
+    dayElement.textContent = day;
 
-        const dayElement = document.createElement("span");
-        dayElement.textContent = day;
+    const today = new Date();
 
-        // Ստուգում ենք՝ արդյոք սա այսօրվա ամսաթիվն է
-        const today = new Date();
-
-        if (
-            day === today.getDate() &&
-            month === today.getMonth() &&
-            year === today.getFullYear()
-        ) {
-            dayElement.classList.add("today");
-        }
-
-        calendarGrid.appendChild(dayElement);
+    // Ստուգում ենք՝ արդյոք այս օրն այսօր է
+    if (
+        day === today.getDate() &&
+        month === today.getMonth() &&
+        year === today.getFullYear()
+    ) {
+        dayElement.classList.add("today");
     }
+
+    // Կազմում ենք ընթացիկ օրվա ամսաթիվը
+    const currentDay = 
+        `${year}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+
+    // Ստուգում ենք՝ արդյոք այս օրը միջոցառում կա
+    const event = volunteerEvents.find(event => event.date === currentDay);
+
+    if (event) {
+        dayElement.classList.add("event-day");
+
+        dayElement.title =
+            `${event.title}\n${event.description}\nTime: ${event.time}`;
+    }
+
+    calendarGrid.appendChild(dayElement);
+}
 }
 
 // Նախորդ ամիս
@@ -174,5 +207,42 @@ function goToToday() {
     renderCalendar();
 }
 
-// Ստեղծում ենք օրացույցը
-renderCalendar();
+if (calendarMonth && calendarGrid) {
+    renderCalendar();
+}
+
+
+
+
+
+//նավիգացիան որ ամեն բաժին անցնելուց ցուցադրի միայն տվյալ բաժնի դաշտերը
+
+const profileTabs = document.querySelectorAll(".profile-tab");
+const profileContents = document.querySelectorAll(".profile-content");
+
+
+profileTabs.forEach(tab => {
+    tab.addEventListener("click", function(event) {
+        event.preventDefault();
+
+        const selectedTab = this.dataset.tab;
+        const selectedContent = document.getElementById(
+            selectedTab + "-content"
+        );
+
+
+        profileTabs.forEach(item => {
+            item.classList.remove("active");
+        });
+
+        profileContents.forEach(content => {
+            content.classList.remove("active");
+        });
+
+        this.classList.add("active");
+
+        if (selectedContent) {
+            selectedContent.classList.add("active");
+        }
+    });
+});

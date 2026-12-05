@@ -89,140 +89,150 @@
                 <!-- Պրոֆիլի նավիգացիոն վահանակ -->
                 <nav class="profile-tabs">
 
-                    <a href="#" class="profile-tab active">
+                    <a href="#" class="profile-tab active" data-tab="overview">
                         <i class="fa-solid fa-house"></i>
                         <span>Overview</span>
                     </a>
 
-                    <a href="#" class="profile-tab">
+                    <a href="#" class="profile-tab" data-tab="calendar">
                         <i class="fa-regular fa-calendar-days"></i>
                         <span>Calendar</span>
                     </a>
 
-                    <a href="#" class="profile-tab">
+                    <a href="#" class="profile-tab" data-tab="achievements">
                         <i class="fa-solid fa-award"></i>
                         <span>My Achievements</span>
                     </a>
 
                 </nav>
+                
+                <div class="profile-content active" id="overview-content">
+                    <section class="overview-section" id="overview">
 
-                <section class="overview-section">
+                        <h2>My Overview</h2>
 
-                    <h2>My Overview</h2>
+                        <div class="overview-cards">
 
-                    <div class="overview-cards">
+                            <div class="overview-card">
+                                <div class="overview-icon">
+                                    <i class="fa-regular fa-clock"></i>
+                                </div>
 
-                        <div class="overview-card">
-                            <div class="overview-icon">
-                                <i class="fa-regular fa-clock"></i>
+                                <div class="overview-info">
+                                    <h3>Total hours</h3>
+                                    <p>48 <span>hours</span></p>
+                                </div>
                             </div>
 
-                            <div class="overview-info">
-                                <h3>Total hours</h3>
-                                <p>48 <span>hours</span></p>
+                            <div class="overview-card">
+                                <div class="overview-icon">
+                                    <i class="fa-solid fa-hand-holding-heart"></i>
+                                </div>
+
+                                <div class="overview-info">
+                                    <h3>Completed activities</h3>
+                                    <p>6 <span>projects</span></p>
+                                </div>
                             </div>
+
+                            <div class="overview-card">
+                                <div class="overview-icon">
+                                    <i class="fa-solid fa-heart"></i>
+                                </div>
+
+                                <div class="overview-info">
+                                    <h3>Total donations</h3>
+                                    <p>12 <span>donations</span></p>
+                                </div>
+                            </div>
+
+                            <div class="overview-card">
+                                <div class="overview-icon">
+                                    <i class="fa-solid fa-star"></i>
+                                </div>
+
+                                <div class="overview-info">
+                                    <h3>Average rating</h3>
+                                    <p>4.8 <span>/5</span></p>
+                                </div>
+                            </div>
+
                         </div>
 
-                        <div class="overview-card">
-                            <div class="overview-icon">
-                                <i class="fa-solid fa-hand-holding-heart"></i>
-                            </div>
+                    </section>
+                
 
-                            <div class="overview-info">
-                                <h3>Completed activities</h3>
-                                <p>6 <span>projects</span></p>
-                            </div>
+                    <section class="recent-activities" id="recent-activities">
+                        <div class="section-header">
+                            <h2>Recent Activities</h2>
+                            <a href="#">View all</a>
                         </div>
 
-                        <div class="overview-card">
-                            <div class="overview-icon">
-                                <i class="fa-solid fa-heart"></i>
+                        <div class="activity-card">
+                            <div class="activity-info">
+                                <h3>Plant a Greener Dilijan</h3>
+                                <p>
+                                    <i class="fa-regular fa-calendar"></i>
+                                    November 25, 2026
+                                </p>
                             </div>
-
-                            <div class="overview-info">
-                                <h3>Total donations</h3>
-                                <p>12 <span>donations</span></p>
-                            </div>
+                            <span class="activity-status completed">Completed</span>
                         </div>
 
-                        <div class="overview-card">
-                            <div class="overview-icon">
-                                <i class="fa-solid fa-star"></i>
+                        <div class="activity-card">
+                            <div class="activity-info">
+                                <h3>Community Education Program</h3>
+                                <p>
+                                    <i class="fa-regular fa-calendar"></i>
+                                    December 2, 2026
+                                </p>
                             </div>
-
-                            <div class="overview-info">
-                                <h3>Average rating</h3>
-                                <p>4.8 <span>/5</span></p>
-                            </div>
+                            <span class="activity-status ongoing">Ongoing</span>
                         </div>
-
-                    </div>
-
-                </section>
-
-                <section class="recent-activities">
-                    <div class="section-header">
-                        <h2>Recent Activities</h2>
-                        <a href="#">View all</a>
-                    </div>
-
-                    <div class="activity-card">
-                        <div class="activity-info">
-                            <h3>Plant a Greener Dilijan</h3>
-                            <p>
-                                <i class="fa-regular fa-calendar"></i>
-                                November 25, 2026
-                            </p>
-                        </div>
-                        <span class="activity-status completed">Completed</span>
-                    </div>
-
-                    <div class="activity-card">
-                        <div class="activity-info">
-                            <h3>Community Education Program</h3>
-                            <p>
-                                <i class="fa-regular fa-calendar"></i>
-                                December 2, 2026
-                            </p>
-                        </div>
-                        <span class="activity-status ongoing">Ongoing</span>
-                    </div>
-                </section>
+                    </section>
+                </div>
 
 
 
                 <!--կալենդար-->
-                <section class="calendar-section">
-                    <div class="section-header">
-                        <h2>My Calendar</h2>
-                        <button class="today-btn" type="button" onclick="goToToday()">Today</button>
-                    </div>
-
-                    <div class="calendar-card">
-                        <div class="calendar-header">
-                            <button class="calendar-arrow" type="button" onclick="previousMonth()">
-                                <i class="fa-solid fa-chevron-left"></i>
-                            </button>
-
-                            <h3 id="calendar-month">December 2026</h3>
-
-                            <button class="calendar-arrow" type="button" onclick="nextMonth()">
-                                <i class="fa-solid fa-chevron-right"></i>
-                            </button>
+                <div class="profile-content" id="calendar-content">
+                    <section class="calendar-section" id="calendar">
+                        <div class="section-header">
+                            <h2>My Calendar</h2>
+                            <button class="today-btn" type="button" onclick="goToToday()">Today</button>
                         </div>
 
-                        <div class="calendar-grid" id="calendar-grid">
-                            <span>Mon</span>
-                            <span>Tue</span>
-                            <span>Wed</span>
-                            <span>Thu</span>
-                            <span>Fri</span>
-                            <span>Sat</span>
-                            <span>Sun</span>
-                            
+                        <div class="calendar-card">
+                            <div class="calendar-header">
+                                <button class="calendar-arrow" type="button" onclick="previousMonth()">
+                                    <i class="fa-solid fa-chevron-left"></i>
+                                </button>
+
+                                <h3 id="calendar-month">December 2026</h3>
+
+                                <button class="calendar-arrow" type="button" onclick="nextMonth()">
+                                    <i class="fa-solid fa-chevron-right"></i>
+                                </button>
+                            </div>
+
+                            <div class="calendar-grid" id="calendar-grid">
+                                <span>Mon</span>
+                                <span>Tue</span>
+                                <span>Wed</span>
+                                <span>Thu</span>
+                                <span>Fri</span>
+                                <span>Sat</span>
+                                <span>Sun</span>
+                                
+                            </div>
                         </div>
-                    </div>
-                </section>
+                    </section>
+                </div>
+
+                <div class="profile-content" id="achievements-content">
+
+
+                </div>
 
 
             </main>

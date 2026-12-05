@@ -757,5 +757,26 @@ body {
     background-color: var(--blue);
     color: white;
     font-weight: 800;
-    border-radius: 50%;
+    border-radius: 10px;
 }
+
+.calendar-grid .event-day {
+    background: #f4f0ff;
+    border: none;
+    color: var(--navy);
+    font-weight: 800;
+    border-radius: 10px;
+}
+
+/* Թաքցնում ենք ոչ ակտիվ բաժինները */
+.profile-content {
+    display: none;
+}
+
+/* Ցուցադրում ենք ակտիվ բաժինը */
+.profile-content.active {
+    display: block;
+}
+
+
+
