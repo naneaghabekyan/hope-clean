@@ -49,7 +49,7 @@
           <textarea id="problem" maxlength="10000" oninput="countCharacters('problem', 'count')" onblur="countCharacters('problem', 'count', true)" minlength="250" required></textarea>
           <small class="count" id="count">0 characters (minimum 250 characters)</small>
 
-          <label>Requested amount</label>
+          <label>Requested amount *</label>
           <p class="hint">Provide the total amount of money you need to completely implement your project.</p>
           <input type="number" id="amount" placeholder="Amount in USD" oninput="validAmount()" required>
           <small class="count bad" id="amount-note"></small>
@@ -72,7 +72,7 @@
     </div>
   </div>
 </main>
-  <div id="footer"></div>   <!-- built by script.js -->
+ 
 
   <script src="script.js"></script>
 
