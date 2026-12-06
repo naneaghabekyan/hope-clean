@@ -45,7 +45,7 @@
               <label>CVV / CVC</label>
               <div class="field right">
                 <input type="password" id="cvv" placeholder="123" oninput="this.value=this.value.replace(/\D/g,'').slice(0,4)" onblur="emptyCheck('cvv','cvv-note')">
-                <i class="bi-eye-slash" id="hide" onclick="showCVV()"></i>
+                <i class="bi-eye-slash" id="hide" onclick="showCVV('cvv','hide')"></i>
                 <small class="count bad" id="cvv-note"></small>
               </div>
             </div>

@@ -36,7 +36,7 @@ const programs = [
       { title: "Mentorship", text: "Guidance from professionals", icon: "bi-people" },
       { title: "Long-term impact", text: "Empowering future leaders", icon: "bi-graph-up" } ] },
   { id: "digital-skills", category: "education", tag: "Education", color: "", title: "Digital Skills for Youth", text: "Providing technology education and future-ready skills.", raised: 4200, goal: 10000, image: "digital", days: 30, people: 31, group: "Young people aged 14 to 24" },
-  { id: "teachers", category: "education", tag: "Education", color: "", title: "Teacher Training Program", text: "Training and tools for teachers in village schools.", raised: 6400, goal: 12000, image: "about-library", days: 27, people: 40, group: "Teachers in village schools" },
+  { id: "teachers", category: "education", tag: "Education", color: "", title: "Teacher Training Program", text: "Training and tools for teachers in village schools.", raised: 6400, goal: 12000, image: "training", days: 27, people: 40, group: "Teachers in village schools" },
   { id: "library", category: "education", tag: "Education", color: "", title: "School Library Renovation", text: "New books and furniture for village school libraries.", raised: 12000, goal: 12000, image: "about-library", people: 88, group: "Village school students", done: true },
   { id: "winter", category: "families", tag: "Support for families", color: "tag-yellow", title: "Winter Warmth Packages", text: "Heating and warm clothing for families in mountain villages.", raised: 8000, goal: 8000, image: "food", people: 61, group: "Families in mountain villages", done: true }
 ];
@@ -427,6 +427,37 @@ function chooseFrequency(button) {
   }
 }
 
+function makeThumb(program) {
+  const select = document.getElementById("program");
+  const current = select.options[select.selectedIndex].text;
+
+  if (program.title === current){
+    return `
+    <a class="thumb" style="border-color: var(--blue); " href="program.html?id=${program.id}">
+      <img src="images/${program.image}.jpg" alt="">
+      <b>${program.title}</b>
+    </a>`;
+  }
+  return `
+    <a class="thumb" href="program.html?id=${program.id}">
+      <img src="images/${program.image}.jpg" alt="">
+      <b>${program.title}</b>
+    </a>`;
+}
+
+function drawDonateThumbs() {
+  let html = "";
+  for (let i = 0; i < programs.length; i++) {
+    if (programs[i].done !== true) { 
+       
+      html += makeThumb(programs[i]);
+    }
+  }
+  document.getElementById("thumbs").innerHTML = html;
+  document.getElementById("thumbs").scrollLeft = 0;
+}
+
+
 // The $25 / $50 / $100 buttons. "Other" (0) empties the box so the person can type.
 function chooseAmount(button, amount) {
   highlight(button);
@@ -464,14 +495,14 @@ function continueToPayment() {
   }
 
   if(select.options[select.selectedIndex].text !== "Select a program"){
-     localStorage.setItem("program", select.options[select.selectedIndex].text);
+     sessionStorage.setItem("program", select.options[select.selectedIndex].text);
   }
   else {
-    localStorage.removeItem("program");
+    sessionStorage.removeItem("program");
   }
  
-  localStorage.setItem("frequency", frequency);
-  localStorage.setItem("amount", amount);
+  sessionStorage.setItem("frequency", frequency);
+  sessionStorage.setItem("amount", amount);
   location.href = "payment.html";
 }
 
@@ -503,9 +534,9 @@ function phoneCheck(){
 /* ---------- 8. PAYMENT PAGE ---------- */
 
 function startPayment() {
-  let program = localStorage.getItem("program");
-  let amount = localStorage.getItem("amount");
-  let kind = localStorage.getItem("frequency");
+  let program = sessionStorage.getItem("program");
+  let amount = sessionStorage.getItem("amount");
+  let kind = sessionStorage.getItem("frequency");
   if(program === null){
      document.getElementById("row-program").style.display = "none";
   }
@@ -517,9 +548,9 @@ function startPayment() {
   setText("pay-amount", "$" + amount);
 }
 
-function showCVV() {
-    let cvv = document.getElementById("cvv");
-    let eye = document.getElementById("hide");
+function showCVV(first,second) {
+    let cvv = document.getElementById(first);
+    let eye = document.getElementById(second);
 
     if (cvv.type === "password") {
         cvv.type = "text";
@@ -885,7 +916,7 @@ else if (page === "programs") {
   }
 }
 else if (page === "program") { startProgram(); }
-else if (page === "donate") { startDonate(); }
+else if (page === "donate") { startDonate(); drawDonateThumbs();}
 else if (page === "payment") { startPayment(); }
 else if (page === "history") { startHistory(); }
 else if (page === "monthly") { startMonthly(); }

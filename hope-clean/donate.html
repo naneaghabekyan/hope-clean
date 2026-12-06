@@ -34,10 +34,10 @@
           <select id="program"></select>   <!-- the options are made by script.js -->
           
           <!-- Clicking a photo opens that program's page -->
-          <div class="thumbs">
-            <a class="thumb" href="program.html?id=after-school"><img src="images/education.jpg" alt=""><b>Education program</b><small>Support learning and development for children</small></a>
-            <a class="thumb" href="program.html?id=infrastructure"><img src="images/community.jpg" alt=""><b>Community support</b><small>Help families and strengthen communities</small></a>
-            <a class="thumb" href="program.html?id=emergency"><img src="images/emergency.jpg" alt=""><b>Emergency relief</b><small>Urgent assistance for families in need</small></a>
+          <div class="slider-area thumbs-area">
+            <button class="arrow arrow-left smaller-arrow" onclick="slide(-236,'thumbs')"><i class="bi bi-arrow-left"></i></button>
+            <div class="thumbs" id="thumbs"></div>
+            <button class="arrow arrow-right smaller-arrow" onclick="slide(236,'thumbs')"><i class="bi bi-arrow-right"></i></button>
           </div>
         </div>
 
