@@ -44,28 +44,28 @@
             <div class="half">
               <label>CVV / CVC</label>
               <div class="field right">
-                <input id="cvv" placeholder="123" oninput="this.value=this.value.replace(/\D/g,'').slice(0,4)" onblur="emptyCheck('cvv','cvv-note')">
-                <i class="bi bi-eye"></i>
+                <input type="password" id="cvv" placeholder="123" oninput="this.value=this.value.replace(/\D/g,'').slice(0,4)" onblur="emptyCheck('cvv','cvv-note')">
+                <i class="bi-eye-slash" id="hide" onclick="showCVV()"></i>
                 <small class="count bad" id="cvv-note"></small>
               </div>
             </div>
           </div>
-
-          <a class="btn btn-wide pay-big" onclick="pay()">Donate <span id="pay-amount">$100</span> <i class="bi bi-arrow-right"></i></a>
+       </div>
+        <a class="btn btn-wide pay-big" onclick="pay()">Donate <span id="pay-amount">$100</span> <i class="bi bi-arrow-right"></i></a>
           <div class="logos">
             <span>VISA</span>
             <span><i style="display:inline-block; width:34px; height:34px; border-radius:50%; background:#eb001b;"></i><i style="display:inline-block; width:34px; height:34px; border-radius:50%; background:#f79e1b; margin-left:-12px;"></i></span>
             <span>ArCa</span>
           </div>
           <p style="text-align:center; font-size:16px;"><i class="bi bi-shield-check"></i> Your payment details are protected and transmitted securely.</p>
-        </div>
+
       </div>
 
       <!-- ===== SUMMARY ===== -->
       <div>
         <div class="summary">
           <h3>Donation summary</h3>
-          <div class="row"><span>Program</span><b id="s-program"></b></div>
+          <div class="row" id="row-program">Program<span></span><b id="s-program"></b></div>
           <div class="row"><span>Frequency</span><b id="s-frequency"></b></div>
           <div class="row"><span>Amount</span><b id="s-amount" style="color:#2e78b7; font-size:18px;"></b></div>
           <hr style="border:0; border-top:1px solid #d3e3f0;">

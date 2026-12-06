@@ -14,13 +14,14 @@
 
   <div class="page">
 
+
     <!-- ===== TOP: title and photo ===== -->
     <div class="box hero">
       <p class="hero-small">For our people.</p>
       <h1>For Armenia.<span>For our communities.</span></h1>
       <p class="hero-text">Hope grows where people care.</p>
-      <a class="btn" href="donate.html">Make a donation <i class="bi bi-arrow-right"></i></a>
-      <h1></p><a class="btn" href="details.html">Create project <i class="bi bi-arrow-right"></i></a><h1>
+      <a class="btn home-btn" href="donate.html">Make a donation <i class="bi bi-arrow-right"></i></a>
+      <h1></p><a class="btn home-btn" href="details.html">Create project <i class="bi bi-arrow-right"></i></a><h1>
       <!-- the photo and the blue shapes behind it are one ready-made picture -->
       <img class="hero-photo" src="images/hero-shape.webp" alt="A smiling girl lying on the grass">
     </div>
@@ -29,7 +30,7 @@
     <div class="box areas">
       <div class="row">
         <h2>Areas of impact</h2>
-        <a class="blue-link" href="programs.html">View all programs <i class="bi bi-arrow-right"></i></a>
+        <a class="blue-link home-btn" href="programs.html">View all programs <i class="bi bi-arrow-right"></i></a>
       </div>
       <div class="tabs">
         <button class="tab on" onclick="showCategory(this, 'education')"><i class="bi bi-book"></i>Education</button>
@@ -64,19 +65,18 @@
       <div class="banner">
         <div class="icon" style="width:56px; height:56px; line-height:56px; flex:none;"><i class="bi bi-check-circle"></i></div>
         <div><h3>See the change we have made together</h3><p>Explore the projects your kindness has helped bring to life.</p></div>
-        <a class="btn btn-white" href="programs.html?done" style="flex:none;">View completed projects <i class="bi bi-arrow-right"></i></a>
+        <a class="btn btn-white home-btn" href="programs.html?done" style="flex:none;">View completed projects <i class="bi bi-arrow-right"></i></a>
       </div>
       <div class="row voices">
         <h2>VOICES OF HOPE</h2>
-        <div><button class="arrow" style="position:static; margin-left:12px;"  onclick="slide(-431)"><i class="bi bi-arrow-left"></i></button><button class="arrow" style="position:static; margin-left:12px;"  onclick="slide(431)"><i class="bi bi-arrow-right"></i></button></div>
+            <div>
+                <button class="arrow" style="position:static; margin-left:12px;" onclick="slide(-1292,'voices-slider')"><i class="bi bi-arrow-left"></i></button>
+                <button class="arrow" style="position:static; margin-left:12px;" onclick="slide(1292,'voices-slider')"><i class="bi bi-arrow-right"></i></button>
+            </div>
       </div>
-      <div class="quotes" id="slider">
-        <div class="quote"><span class="avatar">AS</span>
-          <div><p>“Volunteering with Hope has been one of the most meaningful experiences in my life. I’ve met inspiring people and seen how real change happens.”</p><b>Ani S.</b><small>Volunteer</small></div>
-          <span class="quote-mark">”</span></div>
-        <div class="quote"><span class="avatar">KM</span>
-          <div><p>“It gives me great joy to support an organization that makes a difference in people’s lives. Hope brings transparency and real impact.”</p><b>Karen M.</b><small>Donor</small></div>
-          <span class="quote-mark">”</span></div>
+      
+      <div class="slider-area voices-area">
+        <div class="slider" id="voices-slider"></div>
       </div>
     </div>
 
@@ -92,7 +92,7 @@
         <div class="help">
           <i class="bi bi-chat" style="font-size:30px; color:#2e78b7;"></i>
           <div><h3>Still have questions?</h3><p>Feel free to contact us — we are happy to help.</p></div>
-          <a class="btn btn-small" href="contact.html">Contact us <i class="bi bi-arrow-right"></i></a>
+          <a class="btn btn-small home-btn" href="contact.html">Contact us <i class="bi bi-arrow-right"></i></a>
         </div>
       </div>
       <div class="faq-photo">

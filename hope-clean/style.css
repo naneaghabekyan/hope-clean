@@ -41,8 +41,10 @@ select option {
 /* ---------- 2. BUTTONS AND SMALL PARTS ---------- */
 
 .btn { display: inline-block; height: 51px; line-height: 49px; padding: 0 28px; background: var(--blue); color: var(--white); border: 1px solid var(--blue); border-radius: 30px; font-size: 16px; font-weight: 800; cursor: pointer; }
+.home-btn:hover{transform: translateY(-3px); transition: 0.3s; }
 .btn-white { background: var(--white); color: var(--blue); border-color: var(--line); }
-.btn-red { background: var(--white); color: #c0392b; border-color: #c0392b; }
+
+/* .btn-red { background: var(--white); color: #c0392b; border-color: #c0392b; } */
 .btn-small { height: 40px; line-height: 38px; padding: 0 20px; font-size: 14px; }
 .btn-wide { display: block; width: 100%; text-align: center; }
 
@@ -52,6 +54,7 @@ select option {
 .amounts .pill.on { background: var(--light); border-color: var(--blue); color: var(--dark); }
 
 .tab { height: 58px; padding: 0 22px; background: none; border: 0; border-radius: 16px; font-size: 15px; font-weight: 800; color: var(--dark); cursor: pointer; }
+.tab:not(.on):hover { transform: translateY(-3px); box-shadow: 0 5px 16px rgba(45, 120, 184, 0.12); transition: 0.3s;}
 .tab i { margin-right: 10px; font-size: 22px; vertical-align: middle; color: var(--blue); }
 .white-tabs .tab { height: 46px; background: var(--white); border-radius: 14px; font-size: 14px; }
 .status-tabs .tab { height: 48px; padding: 0 28px; margin-right: 12px; background: var(--white); font-size: 14px; }
@@ -77,8 +80,10 @@ select option {
 .logo { font-size: 26px; font-weight: 800; color: var(--dark); }
 .menu { display: flex; align-items: center; gap: 38px; font-weight: 700; color: var(--dark); }
 .on { color: var(--blue); }
+.menu a:not(.on):hover {transform: translateY(-2px); transition: 0.3s;}
 .donate-btn { height: 43px; line-height: 43px; padding: 0 25px; background: var(--yellow); border-radius: 22px; font-weight: 800; }
-.avatar { display: inline-block; flex: none; width: 40px; height: 40px; line-height: 40px; border-radius: 50%; background: var(--light); color: var(--blue); text-align: center; font-weight: 800; }
+.avatar { display: inline-block; flex: none; width: 40px; height: 40px; line-height: 40px; border-radius: 50%; background: var(--light); color: var(--blue); text-align: center; font-weight: 800;  object-fit: cover; /*նկարը լրացնում է սահմանված չափերը՝ պահպանելով համամասնությունները։ Անհրաժեշտության դեպքում եզրերից մի փոքր հատված կարող է կտրվել։*/
+    flex-shrink: 0; /*թույլ չի տալիս Flexbox-ին փոքրացնել նկարը*/}
 .cta { position: relative; overflow: hidden; padding: 69px 0 64px; background: var(--light); text-align: center; }
 .cta .circle { background: #d3e9fc; }
 .cta h2 { margin-bottom: 18px; font-size: 40px; }
@@ -133,11 +138,13 @@ select option {
 .slider-area { position: relative; }
 .slider { display: flex; gap: 33px; overflow: hidden; padding: 4px; margin: -4px; }
 .arrow { position: absolute; top: 230px; width: 40px; height: 40px; border-radius: 50%; background: var(--white); border: 1px solid var(--line); color: var(--blue); cursor: pointer; }
+.arrow:hover{border-color: var(--blue);}
 .arrow-left { left: -54px; }
 .arrow-right { right: -54px; }
 
 
-.card { flex: none; width: 398px; height: 491px; padding: 12px; background: var(--white); border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--shadow); }
+.card { flex: none; width: 398px; height: 491px; padding: 12px; background: var(--white); border: 1px solid var(--line); border-radius: 22px; }
+.card:hover { transform: translateY(-5px); box-shadow: 0 5px 16px rgba(45, 120, 184, 0.12); transition: 0.5s;}
 .card img { width: 100%; height: 204px; object-fit: cover; border-radius: 12px; }
 .card h3 { margin: 20px 10px 9px; font-size: 22px; line-height: 28px; }
 .card .desc { height: 48px; margin: 0 10px; font-size: 17px; line-height: 24px; }
@@ -146,6 +153,7 @@ select option {
 .stats h2 { margin-bottom: 40px; font-size: 42px; line-height: 48px; }
 .stat-row { display: flex; gap: 24px; position: relative; }
 .stat { width: 297px; height: 208px; padding: 28px; background: var(--white); border-radius: 20px; box-shadow: var(--shadow); }
+.stat:hover { transform: translateY(-5px); box-shadow: 0 5px 16px rgba(45, 120, 184, 0.12); transition: 0.5s;}
 .stat .icon { border-radius: 12px; background: var(--bg); }
 .stat b { display: block; margin: 22px 0 6px; font-size: 52px; line-height: 57px; color: var(--blue); }
 .stat span { font-weight: 700; color: var(--dark); }
@@ -156,8 +164,9 @@ select option {
 .banner p { font-size: 15px; }
 .voices { margin-top: 91px; }
 .voices h2 { font-size: 40px; color: var(--blue); }
-.quotes { display: flex; gap: 33px; margin-top: 30px; }
-.quote { position: relative; display: flex; gap: 24px; width: 613px; height: 216px; padding: 28px; background: var(--white); border: 1px solid var(--line); border-radius: 20px; font-size: 18px; color: var(--dark); }
+.voices-area { margin-top: 30px; }  
+.quote { flex: none; position: relative; display: flex; gap: 24px; width: 613px; min-height: 216px; padding: 28px; background: var(--white); border: 1px solid var(--line); border-radius: 20px; font-size: 18px; color: var(--dark); }
+.quote:hover { transform: translateY(-5px); box-shadow: 0 5px 16px rgba(45, 120, 184, 0.12); transition: 0.5s;}
 .quote .avatar { width: 64px; height: 64px; line-height: 64px; font-size: 20px; }
 .quote b { display: block; margin-top: 22px; font-size: 16px; }
 .quote small { font-size: 14px; color: var(--text); }
@@ -191,6 +200,7 @@ details p { padding-bottom: 18px; }
 .script { position: absolute; font-family: "Caveat", cursive; font-size: 24px; line-height: 29px; color: #7fa9d0; transform: rotate(-8deg); }
 
 .pcard { width: 372px; height: 370px; background: var(--white); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; box-shadow: var(--shadow); }
+.pcard:hover { transform: translateY(-5px); box-shadow: 0 5px 16px rgba(45, 120, 184, 0.12); transition: 0.5s;}
 .pcard img { width: 100%; height: 132px; object-fit: cover; }
 .pcard .tag { position: relative; margin: -13px 0 0 20px; }
 .pcard h3 { margin: 10px 20px 6px; font-size: 20px; }
@@ -274,6 +284,8 @@ textarea { height: 117px; padding: 12px 14px; }
 .field { position: relative; }                  /* a box holding an input and a small icon */
 .field i { position: absolute; left: 14px; top: 15px; font-size: 16px; color: var(--text); }
 .field input, .field select, .field textarea { padding-left: 42px; }
+input::-ms-reveal,
+input::-ms-clear {display: none;}
 .field.right i { left: auto; right: 16px; top: 22px; font-size: 22px; color: #aac7e2; }
 .field.right input { padding-left: 18px; padding-right: 50px; }
 .two-columns { display: flex; flex-wrap: wrap; gap: 0 16px; }
@@ -296,7 +308,7 @@ textarea { height: 117px; padding: 12px 14px; }
 .check input { width: 20px; height: 20px; }
 
 .pay-layout { position: relative; display: flex; gap: 43px; width: 1257px; margin: 0 auto; padding: 72px 0 160px; }
-.pay-card { width: 820px; min-height: 979px; padding: 56px 42px 60px; }
+.pay-card { width: 820px; height: auto; padding: 56px 42px 60px; }
 .pay-card h1 { margin: 14px 0 18px; font-size: 44px; }
 .pay-card .eyebrow { font-size: 19px; }
 .pay-card .step { gap: 36px; margin: 44px 0 16px; font-size: 26px; }
@@ -316,6 +328,8 @@ textarea { height: 117px; padding: 12px 14px; }
 .polaroids { position: relative; width: 394px; height: 345px; }
 .polaroids img { position: absolute; width: 185px; height: 185px; object-fit: cover; border: 9px solid var(--white); border-bottom-width: 26px; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2); }
 .thanks { padding: 120px 20px; text-align: center; }
+
+/*Contact page*/
 
 .contact-top { display: flex; justify-content: space-between; padding: 72px 16px 129px 83px; }
 .contact-top h1 { margin: 10px 0 18px; font-size: 46px; line-height: 51px; }
@@ -425,3 +439,10 @@ textarea { height: 117px; padding: 12px 14px; }
     font-size: 14px;
     margin-top: 20px;
 }
+.login-logo {
+    width: 130px;
+    height: 130px;
+    object-fit: contain;
+    margin: -100px auto 20px;
+}
+

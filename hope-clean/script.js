@@ -64,6 +64,22 @@ const monthly = [
   { id: "health", title: "Healthcare for Communities", amount: 10, next: "Nov 22, 2026" }
 ];
 
+const reviews = [
+  { name: "Karine S.",   role: "Volunteer", image: "images/kara.jpg",
+    text: "Volunteering with Hope has been one of the most meaningful experiences in my life. I’ve met inspiring people and seen how real change happens." },
+  { name: "Armen M.", role: "Donor", image: "images/armen.jpg",
+    text: "It gives me great joy to support an organization that makes a difference in people’s lives. Hope brings transparency and real impact." },
+  { name: "Nane A.",  role: "Donor", image: "images/nane.jpg",
+    text: "I like that I can see exactly where my donation goes. Every project is explained clearly, and the updates make me feel part of the result." },
+  { name: "Yelena H.", role: "Beneficiary", image: "images/yelena.jpg",
+    text: "When I needed help the most, Hope was there. I will never forget the support and kindness I received during that difficult time." },
+  { name: "Aram N.",   role: "Volunteer", image: "images/aram1.jpg",
+    text: "Volunteering with Hope has been one of the most meaningful experiences in my life. I’ve met inspiring people and seen how real change happens." },
+  { name: "Karen M.", role: "Donor", image: "images/karen.jpg",
+    text: "It gives me great joy to support an organization that makes a difference in people’s lives. Hope brings transparency and real impact." }
+  
+  ];
+
 
 /* ---------- 2. SMALL HELPERS ---------- */
 
@@ -162,7 +178,7 @@ function makeCta() {
       <div class="box">
         <h2><i class="bi bi-flower1"></i> Be part of a kinder, stronger Armenia</h2>
         <p>Your support helps us create opportunities and brighter futures for those who need it most.</p>
-        <a class="btn" href="donate.html">Make a donation <i class="bi bi-arrow-right"></i></a>
+        <a class="btn home-btn" href="donate.html">Make a donation <i class="bi bi-arrow-right"></i></a>
       </div>
     </div>`;
 }
@@ -201,8 +217,10 @@ function makeFooter(light) {
             <h3>Get updates</h3>
             <p>Subscribe to our newsletter to receive news about our programs and upcoming opportunities.</p>
             <div class="signup">
-              <input placeholder="Your email">
-              <button onclick="alert('Thank you for subscribing!')"><i class="bi bi-arrow-right"></i></button>
+              <input id="email" placeholder="Your email">
+              <button onclick="if (emailCheck()) alert('Thank you for subscribing!'); else alert('Enter valid email');">
+              <i class="bi bi-arrow-right"></i>
+              </button>
             </div>
           </div>
         </div>
@@ -279,6 +297,28 @@ function drawHomeCards(category) {
   document.getElementById("slider").innerHTML = html;
   document.getElementById("slider").scrollLeft = 0;
 }
+
+function makeReview(review) {
+  return `
+    <div class="quote"><img class="avatar" src="${review.image}" alt="${review.name}">
+      <div>
+        <p>“${review.text}”</p>
+        <b>${review.name}</b>
+        <small>${review.role}</small>
+      </div>
+      <span class="quote-mark">”</span>
+    </div>`;
+}
+
+function drawHomeReviews() {
+  let html = "";
+  for (let i = 0; i < reviews.length; i++) {
+    html += makeReview(reviews[i]);
+  }
+  document.getElementById("voices-slider").innerHTML = html;
+  document.getElementById("voices-slider").scrollLeft = 0;
+}
+
 
 function slide(distance,id) {                     // called by the arrows
   document.getElementById(id).scrollLeft += distance;
@@ -423,7 +463,13 @@ function continueToPayment() {
     return;
   }
 
-  localStorage.setItem("program", select.options[select.selectedIndex].text);
+  if(select.options[select.selectedIndex].text !== "Select a program"){
+     localStorage.setItem("program", select.options[select.selectedIndex].text);
+  }
+  else {
+    localStorage.removeItem("program");
+  }
+ 
   localStorage.setItem("frequency", frequency);
   localStorage.setItem("amount", amount);
   location.href = "payment.html";
@@ -460,10 +506,31 @@ function startPayment() {
   let program = localStorage.getItem("program");
   let amount = localStorage.getItem("amount");
   let kind = localStorage.getItem("frequency");
-  setText("s-program", program);
+  if(program === null){
+     document.getElementById("row-program").style.display = "none";
+  }
+  else {
+    setText("s-program", program);
+  }
   setText("s-frequency", kind);
   setText("s-amount", "$" + amount);
   setText("pay-amount", "$" + amount);
+}
+
+function showCVV() {
+    let cvv = document.getElementById("cvv");
+    let eye = document.getElementById("hide");
+
+    if (cvv.type === "password") {
+        cvv.type = "text";
+        eye.classList.remove("bi-eye-slash");
+        eye.classList.add("bi-eye");
+    }
+    else {
+        cvv.type = "password";
+        eye.classList.remove("bi-eye");
+        eye.classList.add("bi-eye-slash");
+    }
 }
 
 function validExpiry(expiry) {
@@ -517,8 +584,9 @@ function pay() {
         return;
     }
 
-    setText("request-form",
+    setText("pay-card",
         `<div class="thanks">
+            <img src="images/hope-logo-nane.png" alt="HOPE" class="login-logo">
             <h1>Thank you!</h1>
             <p>Your donation will make a real difference.</p>
             <a href="programs.html" class="thanks-btn">View our programs</a>
@@ -772,8 +840,11 @@ function sendRequest() {
   }
   setText("contacts", `
         <div class="thanks">
+            <img src="images/hope-logo-nane.png" alt="HOPE" class="login-logo">
             <h1>Thank you!</h1>
-            <p>Our team will consider your request.</p>
+            <p></p>
+            <p>Your request has been successfully submitted and will be carefully reviewed by our team.</p>
+            <p>Due to the high volume of requests, please allow up to 5 business days for a response.</p>
             <a href="programs.html" class="thanks-btn">View our programs</a>
         </div>
     `);
@@ -801,7 +872,11 @@ if (document.getElementById("sidebar") !== null) {
 }
 
 
-if (page === "home") { drawHomeCards("education"); }
+if (page === "home") {
+   drawHomeCards("education"); 
+   drawHomeReviews();
+}
+
 else if (page === "programs") {
   if (location.search === "?done") {            // the link "View completed projects" opens the Completed tab
     chooseStatus(document.getElementById("tab-done"), "done");
