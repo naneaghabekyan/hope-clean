@@ -922,6 +922,7 @@ document.addEventListener("DOMContentLoaded", function () {
         localStorage.setItem("hopeUserData", JSON.stringify(userData));
 
         alert("Changes saved successfully!");
+        location.href="profile.html"; //որ սեյվից հետո գնա էլի պռոֆիլ
     }
 
     if (saveButton) {
@@ -929,6 +930,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     loadSettings();
+    
 });
 
 
