@@ -3,19 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <title>Details - HOPE</title>
-  <!-- The font and the icons come from the internet -->
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Caveat:wght@500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body id="details">
 
-<div id="header"></div>   <!-- the menu is built by script.js request-form,request-layout,-->
+<div id="header"></div>   
 <main>
     <div class="page">
     <div class="box dash">
       
-        <!-- ===== 1. DETAILS ===== -->
         <form class="form-card request-box">
           <h2>Details</h2>
 
@@ -51,7 +49,7 @@
 
           <label>Requested amount *</label>
           <p class="hint">Provide the total amount of money you need to completely implement your project.</p>
-          <input type="number" id="amount" placeholder="Amount in USD" oninput="validAmount()" required>
+          <input type="number" id="amount" placeholder="Amount in USD" oninput="validAmount()" required min="1">
           <small class="count bad" id="amount-note"></small>
 
           <label>Project implementation start and end dates *</label>

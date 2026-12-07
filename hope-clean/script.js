@@ -1,24 +1,4 @@
-/* =====================================================================
-   HOPE charity website - script.js   (used by every page)
-
-   HOW TO READ THIS FILE
-   - const x = 5;       a box called x with a value that never changes.
-   - let y = 5;         a box called y whose value can change later.
-   - function name() {} a small recipe. The HTML starts it with onclick="name()".
-   - if (a === b) {}    do something only when a is equal to b.
-   - for (...) {}       repeat the same steps for every item in a list.
-   - `text ${value}`    text between backticks can use several lines, and
-                        ${value} puts a value inside the text.
-   - // text            a comment: the computer ignores it.
-   ===================================================================== */
-
-
-/* ---------- 1. DATA: change the programs and donations here ---------- */
-
-// id = part of the page address, category = filter group, tag = label on the card,
-// color = tag colour, text = short description, raised/goal = dollars,
-// image = file name in images/, days = days left, people = supporters,
-// done = true for completed programs
+// առկա ծրագրերրի մասիվ
 const programs = [
   { id: "after-school", category: "education", tag: "Education", color: "", title: "After-School Learning Centers", text: "Quality education and a safe space for children in rural communities.", raised: 12000, goal: 20000, image: "education", days: 24, people: 58, group: "Children in rural communities" },
   { id: "child-health", category: "healthcare", tag: "Healthcare", color: "tag-red", title: "Children’s Health Support", text: "Providing essential care and medical treatment for children in need.", raised: 8500, goal: 15000, image: "health", days: 21, people: 47, group: "Children and their families" },
@@ -26,22 +6,13 @@ const programs = [
   { id: "infrastructure", category: "community", tag: "Community development", color: "tag-green", title: "Community Infrastructure", text: "Improving basic infrastructure for stronger, more resilient communities.", raised: 8300, goal: 16000, image: "community", days: 33, people: 35, group: "Rural communities" },
   { id: "emergency", category: "emergency", tag: "Emergency relief", color: "tag-purple", title: "Emergency Relief", text: "Providing urgent assistance to communities affected by natural disasters and crisis.", raised: 18000, goal: 30000, image: "emergency", days: 15, people: 92, group: "Communities affected by crisis" },
   { id: "youth", category: "community", tag: "Youth development", color: "tag-yellow", title: "Youth Development", text: "Empowering young people through education and community projects.", raised: 10500, goal: 20000, image: "youth", days: 29, people: 44, group: "Young people" },
-  { id: "scholarships", category: "education", tag: "Education", color: "", title: "Scholarships for Rural Students", text: "Helping talented students access higher education.", raised: 24600, goal: 40000, image: "scholarship", days: 18, people: 73, group: "High school and university students",
-    intro: "We provide scholarships to talented students from rural and underserved communities, helping them pursue higher education and unlock their potential.",
-    about: "This program supports promising students from rural and financially disadvantaged families by providing scholarships, mentorship and learning resources. Our goal is to give them the opportunity to continue their education and become future leaders who contribute to the development of their communities.",
-    who: "Motivated students from rural and underserved communities across Armenia, particularly those who demonstrate academic excellence and a strong commitment to personal and community development.",
-    info: [
-      { title: "Tuition support", text: "Covering full or partial tuition fees", icon: "bi-mortarboard" },
-      { title: "Learning resources", text: "Access to books, courses and equipment", icon: "bi-book" },
-      { title: "Mentorship", text: "Guidance from professionals", icon: "bi-people" },
-      { title: "Long-term impact", text: "Empowering future leaders", icon: "bi-graph-up" } ] },
+  { id: "scholarships", category: "education", tag: "Education", color: "", title: "Scholarships for Rural Students", text: "Helping talented students access higher education.", raised: 24600, goal: 40000, image: "scholarship", days: 18, people: 73, group: "High school and university students" },
   { id: "digital-skills", category: "education", tag: "Education", color: "", title: "Digital Skills for Youth", text: "Providing technology education and future-ready skills.", raised: 4200, goal: 10000, image: "digital", days: 30, people: 31, group: "Young people aged 14 to 24" },
   { id: "teachers", category: "education", tag: "Education", color: "", title: "Teacher Training Program", text: "Training and tools for teachers in village schools.", raised: 6400, goal: 12000, image: "training", days: 27, people: 40, group: "Teachers in village schools" },
   { id: "library", category: "education", tag: "Education", color: "", title: "School Library Renovation", text: "New books and furniture for village school libraries.", raised: 12000, goal: 12000, image: "about-library", people: 88, group: "Village school students", done: true },
   { id: "winter", category: "families", tag: "Support for families", color: "tag-yellow", title: "Winter Warmth Packages", text: "Heating and warm clothing for families in mountain villages.", raised: 8000, goal: 8000, image: "food", people: 61, group: "Families in mountain villages", done: true }
 ];
 
-// Shown on the program page when a program has no "info" of its own
 const defaultInfo = [
   { title: "Direct support", text: "Your gift reaches people in need", icon: "bi-heart" },
   { title: "Local partners", text: "We work with trusted communities", icon: "bi-people" },
@@ -49,20 +20,6 @@ const defaultInfo = [
   { title: "Lasting impact", text: "Building a brighter future", icon: "bi-graph-up" }
 ];
 
-// Rows of the "Donation history" page (newest first)
-const donations = [
-  { date: "Oct 14, 2026", title: "Education for Every Child", image: "education", type: "Monthly", amount: 10, program: "after-school" },
-  { date: "Sep 3, 2026", title: "Healthcare for Communities", image: "health", type: "Monthly", amount: 10, program: "child-health" },
-  { date: "Aug 12, 2026", title: "Support for Vulnerable Families", image: "food", type: "One-time", amount: 30, program: "food" },
-  { date: "Jun 1, 2026", title: "Community Development", image: "community", type: "One-time", amount: 15, program: "infrastructure" },
-  { date: "May 15, 2026", title: "Digital Skills For Youth", image: "digital", type: "One-time", amount: 5, program: "digital-skills" }
-];
-
-// The active monthly donations
-const monthly = [
-  { id: "edu", title: "Education for Every Child", amount: 10, next: "Nov 15, 2026" },
-  { id: "health", title: "Healthcare for Communities", amount: 10, next: "Nov 22, 2026" }
-];
 
 const reviews = [
   { name: "Karine S.",   role: "Volunteer", image: "images/kara.jpg",
@@ -81,17 +38,24 @@ const reviews = [
   ];
 
 
-/* ---------- 2. SMALL HELPERS ---------- */
 
-const page = document.body.id;     // which page is open: "home", "about", ...
+
+// ընդհանուր ֆունկցիաներ
+
+const page = document.body.id;     // տվյալ պահին բացված էջ
 const accountPages = ["history", "monthly", "manage", "settings", "profile"];
 
-// Reads the value from the address: "program.html?id=food" gives "food"
+// էտ այդիով տեղը տեքստնա դնում html-ում
+function setText(id, text) {
+  document.getElementById(id).innerHTML = text;
+}
+
+// կարդում ա հասցեից "program.html?id=food" = "food"
 function getValue() {
   return location.search.split("=")[1];
 }
 
-// Finds a program by its id. If there is no such program, gives the first one.
+
 function findProgram(id) {
   for (let i = 0; i < programs.length; i++) {
     if (programs[i].id === id) {
@@ -106,15 +70,12 @@ function percent(p) {
 }
 
 function money(number) {
-  return "$" + number.toLocaleString("en-US");     // 12000 becomes $12,000
+  return "$" + number.toLocaleString("en-US");     // $12,000
 }
 
-// Puts a text inside the element that has this id
-function setText(id, text) {
-  document.getElementById(id).innerHTML = text;
-}
 
-// Makes one button look "selected" and the other buttons in its row normal
+
+// ընտրած կոչակ
 function highlight(button) {
   const buttons = button.parentNode.children;
   for (let i = 0; i < buttons.length; i++) {
@@ -123,13 +84,10 @@ function highlight(button) {
   button.classList.add("on");
 }
 
-// Remembers which monthly donations were cancelled (in the browser)
-function cancelledList() {
-  return localStorage.getItem("cancelled") || "";   // "a || b" means: use a, or b if a is empty
-}
 
 
-/* ---------- 3. PARTS SHARED BY EVERY PAGE ---------- */
+
+/* գլխավոր մենյու ու վերջի մասը */
 
 function makeHeader() {
   let signIn = `<a href="sign_in.html" class="${page === 'login' || page === 'signup' ? 'on' : ''}" >Sign In</a>`;
@@ -146,7 +104,7 @@ function makeHeader() {
 
         <div class="profile-menu">
             <a href="profile.html">Profile</a>
-            <a href="index.html">Log out</a>
+            <a href="sign_in.html">Log out</a>
         </div>
     </details>`;
   }
@@ -162,8 +120,17 @@ function makeHeader() {
           <a href="contact.html" class="${page === 'contact' ? 'on' : ''}">Contact Us</a>
           ${signIn}
           <a class="donate-btn" href="donate.html">Donate</a>
-          <span><i class="bi bi-globe2"></i> En</span>
           ${avatar}
+          <details class="who-profile">
+            <summary>
+              <span><i class="bi bi-globe2"></i> En</span>
+            </summary>
+            <div class="profile-menu">
+              <p>Arm</p>
+              <p>Rus</p>
+            </div>
+          </details>
+         
         </div>
       </div>
     </div>`;
@@ -183,20 +150,13 @@ function makeCta() {
     </div>`;
 }
 
-function makeFooter(light) {
-  const social = `<a><i class="bi bi-facebook"></i></a><a><i class="bi bi-instagram"></i></a><a><i class="bi bi-linkedin"></i></a><a><i class="bi bi-youtube"></i></a>`;
-  if (light) {                                   // the light footer of the program page
-    return `
-      <div class="footer-light">
-        <div class="wave"></div>
-        <div class="light-cols">
-          <div class="a"><h3>Hope</h3><p>We support people, empower communities, and create opportunities for a better tomorrow.</p></div>
-          <div class="b"><h4>Quick Links</h4><div class="links"><a href="about.html">About Us</a><a>Volunteering</a><a href="programs.html">Programs</a><a href="contact.html">Contact Us</a></div></div>
-          <div class="c"><h4>Follow Us</h4><div class="social">${social}</div></div>
-          <div class="motto">Small acts<br>create big change</div>
-        </div>
-      </div>`;
-  }
+function makeFooter() {
+  const social = `
+  <a><i class="bi bi-facebook"></i></a>
+  <a><i class="bi bi-instagram"></i></a>
+  <a><i class="bi bi-linkedin"></i></a>
+  <a><i class="bi bi-youtube"></i></a>`;
+
   return `
     <div class="footer">
       <div class="box">
@@ -232,35 +192,14 @@ function makeFooter(light) {
     </div>`;
 }
 
-// The menu on the left of the account pages
-function makeSidebar() {
-  let active = page;
-  if (page === "manage") {
-    active = "monthly";                          // "manage" belongs to "Monthly donations"
-  }
-  const links = [
-    { id: "history", href: "history.html", icon: "bi-clock", text: "Donation history" },
-    { id: "monthly", href: "monthly.html", icon: "bi-calendar3", text: "Monthly donations" },
-    { id: "settings", href: "settings.html", icon: "bi-gear", text: "Settings" }
-  ];
-  let html = `<div class="who"><a href="profile.html"><span class="avatar">AM</span></a><div>Anna Manukyan</div></div>`; //ավելացնել լինկ դեպի պռոֆիլ
-  for (let i = 0; i < links.length; i++) {
-    const link = links[i];
-    let attributes = "";
-    { attributes += ` href="${link.href}"`; }       // no href = no link yet
-    if (link.id === active) { attributes += ` class="current"`; }
-    if (link.id === "settings") { html += `<hr>`; }
-    html += `<a${attributes}><i class="bi ${link.icon}"></i>${link.text}</a>`;
-  }
-  return html;
-}
 
-// One program card. look = "card" (home page) or "pcard" (programs page)
+
+//ծրագրի քարտ "card" (home page) , "pcard" (programs page)
 function makeCard(p, type) {
-  const link = "program.html?id=" + p.id;
+  const link = "program.html?id=" + p.id; // որոշում ենք թե որ ծրագրի քարտն է, հղումն ենք գտնում
   let buttons = `<a class="btn btn-small" href="donate.html?program=${p.id}">Donate</a><a class="btn btn-small btn-white">Volunteer</a>`;
   if (p.done) {
-    buttons = `<a class="btn btn-small btn-white" href="${link}">View details</a>`;   // completed: no Donate / Volunteer
+    buttons = `<a class="btn btn-small btn-white" href="${link}">View details</a>`;   
   }
   let tag = "";
   if (type === "pcard") {
@@ -279,14 +218,14 @@ function makeCard(p, type) {
 }
 
 
-/* ---------- 4. HOME PAGE ---------- */
+/* Գլխավոր էջ*/
 
-function showCategory(button, category) {      // called by the tabs
+function showCategory(button, category) {     
   highlight(button);
   drawHomeCards(category);
 }
 
-// Shows the cards of one category inside the slider
+
 function drawHomeCards(category) {
   let html = "";
   for (let i = 0; i < programs.length; i++) {
@@ -320,26 +259,31 @@ function drawHomeReviews() {
 }
 
 
-function slide(distance,id) {                     // called by the arrows
+function slide(distance,id) {                     // աջ ու ձախ ենք անում
   document.getElementById(id).scrollLeft += distance;
 }
 
 
-/* ---------- 5. PROGRAMS PAGE ---------- */
 
-let chosenStatus = "active";                   // "active" or "done"
-let chosenCategory = "all";                    // "all", "education", ...
+
+/* Բոլոր ծրագրերի էջ */
+
+let chosenStatus = "active";                   // "active" կամ "done"
+let chosenCategory = "all";                    // սկզբում բացվումա "all", "active"
 
 function drawPrograms() {
   let html = "";
+
   for (let i = 0; i < programs.length; i++) {
     const p = programs[i];
+
     let statusOk = false;
     if (chosenStatus === "done" && p.done === true) { statusOk = true; }
     if (chosenStatus === "active" && p.done !== true) { statusOk = true; }
+
     let categoryOk = false;
     if (chosenCategory === "all" || chosenCategory === p.category) { categoryOk = true; }
-    if (statusOk && categoryOk) {              // show the card only if both are right
+    if (statusOk && categoryOk) {            
       html += makeCard(p, "pcard");
     }
   }
@@ -359,18 +303,17 @@ function chooseCategory(button, category) {
 }
 
 
-/* ---------- 6. PROGRAM PAGE (program.html?id=food) ---------- */
+/* Մի հատիկ ծրագրի էջ (program.html?id=food) */
 
 function startProgram() {
   const p = findProgram(getValue());
-  const about = p.about || p.text + " Every donation goes directly to the people and communities we serve, with regular updates on how funds are used.";
-  const who = p.who || "Families and communities across Armenia who need support the most, especially those who live far from big cities.";
-  const info = p.info || defaultInfo;
+  const about = p.text + " Every donation goes directly to the people and communities we serve, with regular updates on how funds are used.";
+  const who = "Families and communities across Armenia who need support the most, especially those who live far from big cities.";
+  const info = defaultInfo;
   let motto = "Small acts, big change";
   if (p.category === "education") { motto = "Education today, brighter tomorrows"; }
 
   document.title = p.title + " - HOPE";
-  setText("crumb-tag", p.tag);
   setText("crumb-title", p.title);
   setText("tag", p.tag);
   setText("title", p.title);
@@ -391,18 +334,28 @@ function startProgram() {
 
   let infoHtml = "";
   for (let i = 0; i < info.length; i++) {
-    infoHtml += `<div><div class="icon"><i class="bi ${info[i].icon}"></i></div><div><b>${info[i].title}</b><small>${info[i].text}</small></div></div>`;
+    infoHtml += `
+    <div>
+      <div class="icon">
+        <i class="bi ${info[i].icon}">
+        </i>
+      </div>
+      <div>
+        <b>${info[i].title}</b>
+        <small>${info[i].text}</small>
+      </div>
+    </div>`;
   }
   document.getElementById("info").innerHTML = infoHtml;
 
-  if (p.done) {                                // completed programs: no buttons
+  if (p.done) {                                
     setText("time", "Completed");
     document.getElementById("buttons").style.display = "none";
   }
 }
 
 
-/* ---------- 7. DONATE PAGE ---------- */
+/* Դոնատների հայտ*/
 
 let frequency = "Monthly";
 
@@ -414,7 +367,7 @@ function startDonate() {
     }
   }
   document.getElementById("program").innerHTML = options;
-  document.getElementById("program").value = getValue() || "";   // from donate.html?program=food
+  document.getElementById("program").value = getValue() || "";   // donate.html?program=food
 }
 
 function chooseFrequency(button) {
@@ -531,7 +484,7 @@ function phoneCheck(){
 }
 
 
-/* ---------- 8. PAYMENT PAGE ---------- */
+/* վճարման էջ */
 
 function startPayment() {
   let program = sessionStorage.getItem("program");
@@ -625,7 +578,7 @@ function pay() {
 }
 
 
-/* ---------- 9. CONTACT PAGE ---------- */
+/* կապի էջ */
 
 function sendMessage() {
   const name = document.getElementById("name").value;
@@ -634,15 +587,61 @@ function sendMessage() {
   const message = document.getElementById("message").value;
   if (name === "" || email === "" || topic === "" || message === "") {
     alert("Please fill in all the fields.");
-  } else if (!email.includes("@")) {
+  } else if (!emailCheck()) {
     alert("Please enter a valid email address.");
   } else {
-    alert("Thank you! We will get back to you soon.");
+    
+    setText("contact-form", `
+        <div class="thanks">
+            <img src="images/hope-logo-nane.png" alt="HOPE" class="login-logo">
+            <h1>Thank you!</h1>
+            <p></p>
+            <p>Your message has been successfully sent. <br> We appreciate you reaching out to us and will get back to you as soon as possible.</p>
+            <a href="programs.html" class="thanks-btn">View our programs</a>
+        </div>
+    `);
   }
+
 }
 
 
-/* ---------- 10. ACCOUNT PAGES ---------- */
+/* ակաունտի էջեր*/
+
+// դոնատների պատմություն
+const donations = [
+  { date: "Oct 14, 2026", title: "Education for Every Child", image: "education", type: "Monthly", amount: 10, program: "after-school" },
+  { date: "Sep 3, 2026", title: "Healthcare for Communities", image: "health", type: "Monthly", amount: 10, program: "child-health" },
+  { date: "Aug 12, 2026", title: "Support for Vulnerable Families", image: "food", type: "One-time", amount: 30, program: "food" },
+  { date: "Jun 1, 2026", title: "Community Development", image: "community", type: "One-time", amount: 15, program: "infrastructure" },
+  { date: "May 15, 2026", title: "Digital Skills For Youth", image: "digital", type: "One-time", amount: 5, program: "digital-skills" }
+];
+
+
+
+// ձախ մասի մենյուն ա
+function makeSidebar() {
+  let active = page;
+  if (page === "manage") {
+    active = "monthly";                          
+  }
+  const links = [
+    { id: "history", href: "history.html", icon: "bi-clock", text: "Donation history" },
+    { id: "monthly", href: "monthly.html", icon: "bi-calendar3", text: "Monthly donations" },
+    { id: "settings", href: "settings.html", icon: "bi-gear", text: "Settings" }
+  ];
+  let html = `<div class="who"><a href="profile.html"><span class="avatar">AM</span></a><div>Anna Manukyan</div></div>`; 
+  for (let i = 0; i < links.length; i++) {
+
+    const link = links[i];
+    let attributes = "";
+    attributes += ` href="${link.href}"`;  
+      
+    if (link.id === active) { attributes += ` class="current"`; }
+    if (link.id === "settings") { html += `<hr>`; }
+    html += `<a${attributes}><i class="bi ${link.icon}"></i>${link.text}</a>`;
+  }
+  return html;
+}
 
 function startHistory() {
   let html = "";
@@ -661,8 +660,7 @@ function startHistory() {
   document.getElementById("rows").innerHTML = html;
 }
 
-// "Newest first" / "Oldest first": the rows are written newest first,
-// so for "Oldest first" we simply show them upside down.
+
 function sortRows(select) {
   if (select.value === "old") {
     document.getElementById("rows").style.flexDirection = "column-reverse";
@@ -671,18 +669,32 @@ function sortRows(select) {
   }
 }
 
+// ամենամսյա դոնատներ
+const monthly = [
+  { id: "edu", title: "Education for Every Child", amount: 10, next: "Nov 15, 2026" },
+  { id: "health", title: "Healthcare for Communities", amount: 10, next: "Nov 22, 2026" }
+];
+
+if (sessionStorage.getItem("amount-edu") === null) {
+  sessionStorage.setItem("amount-edu", 10);
+}
+
+if (sessionStorage.getItem("amount-health") === null) {
+  sessionStorage.setItem("amount-health", 10);
+}
+
 function startMonthly() {
   let html = "";
   let count = 0;
   for (let i = 0; i < monthly.length; i++) {
     const m = monthly[i];
-    if (cancelledList().includes(m.id) === false) {      // skip the cancelled ones
+    if (cancelledList().includes(m.id) === false) {      
       count = count + 1;
       html += `
         <div class="donation">
           <div>
             <h3>${m.title}</h3>
-            <small>${m.amount} $ / month</small><br><br>
+            <small>${sessionStorage.getItem("amount-"+m.id)} $ / month</small><br><br>
             <small>Next payment</small><br><b>${m.next}</b>
           </div>
           <div style="text-align:right;">
@@ -699,12 +711,18 @@ function startMonthly() {
   setText("count", count + " programs");
 }
 
+// լոկալ հիշում ենք որ ծրագիրն ենք հեռացրել
+function cancelledList() {
+  return sessionStorage.getItem("cancelled") || "";   // "a || b" means: use a, or b if a is empty
+}
+
 function startManage() {
   let m = monthly[0];
   for (let i = 0; i < monthly.length; i++) {
     if (monthly[i].id === getValue()) { m = monthly[i]; }
   }
-  if (cancelledList().includes(m.id)) {        // already cancelled: go back to the list
+
+  if (cancelledList().includes(m.id)) {        // չեղարկվածա, հետ ենք գնում մանթլի
     location.href = "monthly.html";
     return;
   }
@@ -715,16 +733,26 @@ function startManage() {
 
 function cancelDonation() {
   if (confirm("Cancel this monthly donation?")) {
-    localStorage.setItem("cancelled", cancelledList() + " " + getValue());
+    sessionStorage.setItem("cancelled", cancelledList() + " " + getValue());
     location.href = "monthly.html";
   }
+}
+
+function saveManage(){
+  let amount = document.getElementById("amount").value;
+  let id = getValue();
+
+  sessionStorage.setItem("amount-" + id, amount);
+  
+  alert("Your changes are saved.");
+  location.href="monthly.html"
 }
 
 function saveSettings() {
   alert("Your changes were saved.");
 }
 
-/*-----------Project Request-----------*/
+/*Նախագծի հայտ*/
 function saveData(check = true) {
     const inputs = document.querySelectorAll("input, textarea, select");
 
@@ -887,13 +915,13 @@ window.onload = function () {
 
 
 
-/* ---------- 11. START: build the shared parts and run the page ---------- */
+/* Սկսում ենք ֆայլի կատարումը*/
 
 document.getElementById("header").innerHTML = makeHeader();
 const footer = document.getElementById("footer");
 
 if (footer) {
-    footer.innerHTML = makeFooter(footer.className === "light");
+    footer.innerHTML = makeFooter();
 }
 if (document.getElementById("cta") !== null) {
   document.getElementById("cta").innerHTML = makeCta();
@@ -909,7 +937,7 @@ if (page === "home") {
 }
 
 else if (page === "programs") {
-  if (location.search === "?done") {            // the link "View completed projects" opens the Completed tab
+  if (location.search === "?done") {           
     chooseStatus(document.getElementById("tab-done"), "done");
   } else {
     drawPrograms();

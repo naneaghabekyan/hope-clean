@@ -1,13 +1,3 @@
-/* =====================================================================
-   HOPE charity website - style.css   (used by every page)
-
-   HOW TO READ THIS FILE
-   - A rule looks like:  .name { property: value; }
-     ".name" is a class: in the HTML you write class="name" to use it.
-   - var(--blue) uses a colour from the list just below (change it once here).
-   - Sizes are in pixels (px). The site is designed for a 1440px wide screen.
-   ===================================================================== */
-
 :root {
   --bg: #eef6ff;      --header: #d1edfc;  --light: #dceeff;   --line: #d3e3f0;
   --dark: #17324d;    --blue: #2e78b7;    --text: #587089;    --yellow: #ffd36b;
@@ -15,7 +5,7 @@
 }
 
 
-/* ---------- 1. EVERYTHING ---------- */
+/*Հիմնական բաները */
 
 * { box-sizing: border-box; }                 /* padding stays inside the width */
 body { margin: 0; min-width: 1440px; font-family: "Nunito", Arial, sans-serif; font-size: 16px; color: var(--text); background: var(--bg); }
@@ -42,21 +32,20 @@ select, option {
 }
 
 
-.box { width: 1260px; margin: 0 auto; position: relative; }   /* centered content area */
+.box { width: 1260px; margin: 0 auto; position: relative; }   /* մեջտեղ տարած բաներ */
 .page { position: relative; overflow: hidden; }
-.circle { position: absolute; border-radius: 50%; }            /* round decorations */
+.circle { position: absolute; border-radius: 50%; }            /* կլոր*/
 .row { display: flex; justify-content: space-between; align-items: center; }
 .blue-link { color: var(--blue); font-weight: 800; }
 .eyebrow { font-size: 14px; font-weight: 800; text-transform: uppercase; color: var(--blue); }
 
 
-/* ---------- 2. BUTTONS AND SMALL PARTS ---------- */
+/* Կոճակներ*/
 
 .btn { display: inline-block; height: 51px; line-height: 49px; padding: 0 28px; background: var(--blue); color: var(--white); border: 1px solid var(--blue); border-radius: 30px; font-size: 16px; font-weight: 800; cursor: pointer; }
 .home-btn:hover{transform: translateY(-3px); transition: 0.3s; }
 .btn-white { background: var(--white); color: var(--blue); border-color: var(--line); }
 
-/* .btn-red { background: var(--white); color: #c0392b; border-color: #c0392b; } */
 .btn-small { height: 40px; line-height: 38px; padding: 0 20px; font-size: 14px; }
 .btn-wide { display: block; width: 100%; text-align: center; }
 
@@ -73,11 +62,11 @@ select, option {
 .tab.on, .status-tabs .tab.on { background: var(--light); color: var(--blue); }
 
 .icon { flex: none; width: 48px; height: 48px; line-height: 48px; border-radius: 50%; background: var(--light); color: var(--blue); text-align: center; font-size: 22px; }
-/* .tag { display: inline-block; height: 26px; line-height: 26px; padding: 0 14px; border-radius: 13px; background: var(--light); color: var(--blue); font-size: 12px; font-weight: 800; }
+.tag { display: inline-block; height: 26px; line-height: 26px; padding: 0 14px; border-radius: 13px; background: var(--light); color: var(--blue); font-size: 12px; font-weight: 800; }
 .tag-red { background: #fde3e3; color: #b04a55; }
 .tag-yellow { background: #fdf0cf; color: var(--blue); }
 .tag-green { background: #d9f2ef; color: #2b7f78; }
-.tag-purple { background: #e9e1fa; color: #6a52a8; } */
+.tag-purple { background: #e9e1fa; color: #6a52a8; }
 .bar { height: 10px; margin: 0 10px; background: var(--bg); border-radius: 5px; }
 .bar div { height: 100%; background: var(--blue); border-radius: 5px; }   /* the width is set by the page */
 .money { display: flex; justify-content: space-between; margin: 48px 10px 10px; font-size: 15px; line-height: 20px; font-weight: 800; color: var(--dark); }
@@ -85,7 +74,7 @@ select, option {
 .buttons .btn { flex: 1; padding: 0; text-align: center; }
 
 
-/* ---------- 3. HEADER, CALL-TO-ACTION BAND, FOOTER ---------- */
+/*Հեդեռ,ֆուտեռ */
 
 .header { height: 70px; background: var(--header); }
 .header-in { display: flex; justify-content: space-between; align-items: center; width: 1310px; height: 70px; margin: 0 auto; }
@@ -121,22 +110,9 @@ select, option {
 .bottom { display: flex; justify-content: space-between; margin-top: 56px; padding-top: 22px; border-top: 1px solid #28435f; font-size: 14px; }
 .bottom a { margin-left: 32px; }
 
-.footer-light { position: relative; margin-top: 40px; padding: 40px 0 36px; background: #d6e8fb; }
-.footer-light .wave { position: absolute; left: 0; top: -22px; width: 100%; height: 24px; background: #d6e8fb; border-radius: 50% 50% 0 0; }
-.footer-light h3 { margin-bottom: 8px; font-size: 28px; color: var(--blue); }
-.footer-light h4 { margin: 0 0 12px; font-size: 16px; color: var(--dark); }
-.footer-light .social { margin-top: 0; }
-.footer-light .social a { background: var(--white); color: var(--blue); }
-.light-cols { display: flex; width: 1376px; margin: 0 auto; }
-.light-cols .a { width: 489px; }
-.light-cols .b { width: 423px; }
-.light-cols .c { width: 227px; }
-.links { display: flex; flex-wrap: wrap; width: 220px; font-size: 14px; line-height: 28px; }
-.links a { width: 110px; }
-.motto { font-size: 20px; line-height: 24px; font-style: italic; font-weight: 800; color: var(--blue); }
 
 
-/* ---------- 4. HOME PAGE ---------- */
+/* գլխավոր էջ*/
 
 .hero { height: 678px; }
 .hero-small { padding-top: 112px; margin-bottom: 26px; font-size: 22px; font-weight: 700; color: var(--blue); }
@@ -155,7 +131,7 @@ select, option {
 .arrow-right { right: -54px; }
 
 
-.card { flex: none; width: 398px; height: 491px; padding: 12px; background: var(--white); border: 1px solid var(--line); border-radius: 22px; }
+.card { flex: none; width: 398px; height: 491px; padding: 12px; background: var(--white); border: 1px solid var(--line); border-radius: 22px;  }
 .card:hover { transform: translateY(-5px); box-shadow: 0 5px 16px rgba(45, 120, 184, 0.12); transition: 0.5s;}
 .card img { width: 100%; height: 204px; object-fit: cover; border-radius: 12px; }
 .card h3 { margin: 20px 10px 9px; font-size: 22px; line-height: 28px; }
@@ -201,7 +177,7 @@ details p { padding-bottom: 18px; }
 .faq-photo i { position: absolute; right: 16px; top: 14px; font-size: 38px; color: var(--white); }
 
 
-/* ---------- 5. PROGRAMS PAGE ---------- */
+/*բոլոր ծրագրերի էջ*/
 
 .programs-top { position: relative; width: 1164px; margin: 0 auto; padding-top: 29px; }
 .programs-top h1 { margin: 2px 0 6px; font-size: 48px; }
@@ -212,7 +188,7 @@ details p { padding-bottom: 18px; }
 .script { position: absolute; font-family: "Caveat", cursive; font-size: 24px; line-height: 29px; color: #7fa9d0; transform: rotate(-8deg); }
 
 .pcard { width: 372px; height: 370px; background: var(--white); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; box-shadow: var(--shadow); }
-.pcard:hover { transform: translateY(-5px); box-shadow: 0 5px 16px rgba(45, 120, 184, 0.12); transition: 0.5s;}
+.pcard:hover { transform: translateY(-3px); box-shadow: 0 5px 16px rgba(45, 120, 184, 0.12); transition: 0.3s;}
 .pcard img { width: 100%; height: 132px; object-fit: cover; }
 .pcard .tag { position: relative; margin: -13px 0 0 20px; }
 .pcard h3 { margin: 10px 20px 6px; font-size: 20px; }
@@ -222,8 +198,7 @@ details p { padding-bottom: 18px; }
 .pcard .buttons { gap: 15px; margin: 14px 20px 0; }
 
 
-/* ---------- 6. ABOUT PAGE ---------- */
-/* The photos are placed with left / top / width / height written in the HTML */
+/* մեր մասին*/
 
 .about-top { position: relative; height: 818px; }
 .photo { position: absolute; object-fit: cover; border-radius: 20px; box-shadow: 0 8px 24px rgba(23, 50, 77, 0.12); }
@@ -247,7 +222,7 @@ details p { padding-bottom: 18px; }
 .history-text p { margin-bottom: 28px; font-size: 20px; line-height: 32px; }
 
 
-/* ---------- 7. PROGRAM PAGE ---------- */
+/* ծրագրի էջ */
 
 .pd { width: 1376px; margin: 0 auto; padding-bottom: 70px; }
 .crumbs { padding: 20px 0 6px; font-size: 14px; font-weight: 700; }
@@ -258,7 +233,7 @@ details p { padding-bottom: 18px; }
 .pd-right { width: 358px; }
 .pd-top { position: relative; height: 413px; }
 .pd-photo { position: relative; top: 18px; width: 582px; height: 330px; }
-.pd-photo img { width: 582px; height: 330px; object-fit: cover; border-radius: 45px 55px 45px 45px; }
+.pd-photo img { width: 582px; height: 330px; object-fit: cover; border-radius: 45px 45px 45px 45px; }
 .pd-photo .pd-sun { position: absolute; right: 8px; top: -8px; width: 120px; height: auto; }
 .notch { position: absolute; left: 0; bottom: 0; width: 152px; height: 231px; padding: 15px 0 0 14px; background: var(--bg); border-top-right-radius: 44px; font-size: 20px; line-height: 22px; font-style: italic; font-weight: 800; color: var(--dark); }
 .pd-info { position: absolute; left: 613px; top: 49px; width: 380px; }
@@ -287,10 +262,10 @@ details p { padding-bottom: 18px; }
 .details span { flex: 1; }
 
 
-/* ---------- 8. FORMS (donate, payment, contact) ---------- */
+/* ----------  FORMS (donate, payment, contact) ---------- */
 
 .form-card { background: var(--white); border: 1px solid #e3eef8; border-radius: 28px; box-shadow: 0 14px 36px rgba(46, 120, 183, 0.14); }
-.field { position: relative; }                  /* a box holding an input and a small icon */
+.field { position: relative; }                 
 .field i { position: absolute; left: 14px; top: 15px; font-size: 16px; color: var(--text); }
 .field input, .field select, .field textarea { padding-left: 42px; }
 input::-ms-reveal,
@@ -360,15 +335,15 @@ input::-ms-clear {display: none;}
 .contact-form .btn { height: 57px; line-height: 55px; margin-top: 18px; background: #1272c4; }
 
 
-/* ---------- 9. ACCOUNT PAGES (sidebar + big white panel) ---------- */
+/* ACCOUNT PAGES */
 
 .dash { display: flex; justify-content: center; gap: 26px; padding: 72px 0 70px; }
-.side { width: 259px; height: 587px; padding: 20px 16px; background: var(--white); border: 1px solid var(--line); border-radius: 22px; }
+.side { width: 259px; height: 587px; padding: 20px 16px; background: var(--white); border: 1px solid var(--line); border-radius: 22px; box-shadow: 0 14px 36px rgba(46, 120, 183, 0.14);}
 .side-request { width: 259px; height: 587px; padding: 20px 16px; background: var(--white); border: 1px solid var(--line); }
 .who-profile { position: relative; display: block; padding: 0; margin: 0; font-size: 12px; background: var(--header); border-color: var(--header);}
 
 .who-profile summary { display: flex; align-items: center; gap: 10px; padding: 0; cursor: pointer; list-style: none; }
-.who-profile summary::-webkit-details-marker { display: none; }
+.who-profile summary::-webkit-details-marker { display: none;}
 .who-profile summary::after { display: none !important; }
 
 .who-profile .avatar { width: 38px; height: 38px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: #dceeff; color: #2879bd; }
@@ -378,8 +353,8 @@ input::-ms-clear {display: none;}
 .profile-menu { display: none; position: absolute; top: 48px; right: -20px; width: 150px; padding: 8px; flex-direction: column; background: var(--white); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.12); z-index: 1000; }
 .who-profile[open] .profile-menu { display: flex; }
 
-.profile-menu a { display: block; width: 100%; padding: 10px; color: var(--dark); text-decoration: none; border-radius: 7px; }
-.profile-menu a:hover { background: var(--bg); }
+.profile-menu a, .profile-menu p  { display: block; width: 100%; padding: 10px; color: var(--dark); text-decoration: none; border-radius: 7px; }
+.profile-menu a:hover, .profile-menu p:hover { background: var(--bg); }
 .who { display: flex; align-items: center; gap: 14px; padding: 26px 4px 26px; font-size: 12px; }
 .who .avatar { width: 38px; height: 38px; line-height: 38px; }
 .who b { display: block; font-size: 15px; color: var(--dark); }
@@ -430,7 +405,7 @@ input::-ms-clear {display: none;}
 
 
 
-/* ---------- REQUEST PAGE ---------- */
+/* ծրագիր ստեղծելու հայտ*/
 
 .request-form { flex: 1; padding: 60px 0; }
 .request-box { width: 820px; margin: 0 auto 40px; padding: 34px; }
