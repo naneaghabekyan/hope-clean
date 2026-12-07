@@ -11,15 +11,50 @@
 <body id="request">
 
   <div id="header"></div>   <!-- the menu is built by script.js -->
+<main>
+    <div class="page">
+        <div class="box dash">
 
-  <div class="page">
-    <div class="side-request" id="sidebar-request"></div>
+          <form class="form-card request-box" id="contacts">
+          <h2>Contacts</h2>
+          <p class="hint">Tell us who we should contact about this project.</p>
+
+          
+            <div>
+              <label>First name *</label>
+              <input type="text" id="first" onblur="emptyCheck('first','first-note',true)">
+              <small class="count" id="first-note"></small>
+            </div>
+            <div>
+              <label>Last Name *</label>
+              <input type="text" id="last" onblur="emptyCheck('last','last-note',true)">
+              <small class="count" id="last-note"></small>
+            </div>
+            <div><label>Email *</label>
+              <input type="email" id="email" placeholder="example@gmail.com" onblur="emptyCheck('email','email-note',true)">
+              <small class="count" id="email-note"></small>
+            </div>
+            <div>
+              <label>Phone number</label>
+              <input type="tel" id="phone" placeholder="+374 00 000 000" onblur="emptyCheck('phone','phone-note',true)">
+              <small class="count" id="phone-note"></small>
+            </div>
+         
+
+          <div class="request-buttons">
+            <button type="button" class ="btn" onclick="backPage()">Back</button>
+            <button type="button" class="btn" id="next-contacts" onclick="sendRequest()">Send</button>
+          </div>
+       
+        </div>        
+      </form>
+    </div>
   </div>
-   
+</main>
 
-  <div id="cta"></div>
-  <div id="footer"></div>   <!-- built by script.js -->
+
 
   <script src="script.js"></script>
+  <script>window.onload = loadData;</script>
 </body>
 </html>

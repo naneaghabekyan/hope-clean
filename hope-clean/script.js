@@ -36,7 +36,7 @@ const programs = [
       { title: "Mentorship", text: "Guidance from professionals", icon: "bi-people" },
       { title: "Long-term impact", text: "Empowering future leaders", icon: "bi-graph-up" } ] },
   { id: "digital-skills", category: "education", tag: "Education", color: "", title: "Digital Skills for Youth", text: "Providing technology education and future-ready skills.", raised: 4200, goal: 10000, image: "digital", days: 30, people: 31, group: "Young people aged 14 to 24" },
-  { id: "teachers", category: "education", tag: "Education", color: "", title: "Teacher Training Program", text: "Training and tools for teachers in village schools.", raised: 6400, goal: 12000, image: "about-library", days: 27, people: 40, group: "Teachers in village schools" },
+  { id: "teachers", category: "education", tag: "Education", color: "", title: "Teacher Training Program", text: "Training and tools for teachers in village schools.", raised: 6400, goal: 12000, image: "training", days: 27, people: 40, group: "Teachers in village schools" },
   { id: "library", category: "education", tag: "Education", color: "", title: "School Library Renovation", text: "New books and furniture for village school libraries.", raised: 12000, goal: 12000, image: "about-library", people: 88, group: "Village school students", done: true },
   { id: "winter", category: "families", tag: "Support for families", color: "tag-yellow", title: "Winter Warmth Packages", text: "Heating and warm clothing for families in mountain villages.", raised: 8000, goal: 8000, image: "food", people: 61, group: "Families in mountain villages", done: true }
 ];
@@ -63,6 +63,22 @@ const monthly = [
   { id: "edu", title: "Education for Every Child", amount: 10, next: "Nov 15, 2026" },
   { id: "health", title: "Healthcare for Communities", amount: 10, next: "Nov 22, 2026" }
 ];
+
+const reviews = [
+  { name: "Karine S.",   role: "Volunteer", image: "images/kara.jpg",
+    text: "Volunteering with Hope has been one of the most meaningful experiences in my life. I’ve met inspiring people and seen how real change happens." },
+  { name: "Armen M.", role: "Donor", image: "images/armen.jpg",
+    text: "It gives me great joy to support an organization that makes a difference in people’s lives. Hope brings transparency and real impact." },
+  { name: "Nane A.",  role: "Donor", image: "images/nane.jpg",
+    text: "I like that I can see exactly where my donation goes. Every project is explained clearly, and the updates make me feel part of the result." },
+  { name: "Yelena H.", role: "Beneficiary", image: "images/yelena.jpg",
+    text: "When I needed help the most, Hope was there. I will never forget the support and kindness I received during that difficult time." },
+  { name: "Aram N.",   role: "Volunteer", image: "images/aram1.jpg",
+    text: "Volunteering with Hope has been one of the most meaningful experiences in my life. I’ve met inspiring people and seen how real change happens." },
+  { name: "Karen M.", role: "Donor", image: "images/karen.jpg",
+    text: "It gives me great joy to support an organization that makes a difference in people’s lives. Hope brings transparency and real impact." }
+  
+  ];
 
 
 /* ---------- 2. SMALL HELPERS ---------- */
@@ -116,12 +132,23 @@ function cancelledList() {
 /* ---------- 3. PARTS SHARED BY EVERY PAGE ---------- */
 
 function makeHeader() {
-  let signIn = `<a href="sign_in.html" class="${page === 'login' ? 'on' : ''}" >Sign In</a>`;
+  let signIn = `<a href="sign_in.html" class="${page === 'login' || page === 'signup' ? 'on' : ''}" >Sign In</a>`;
   let avatar = "";
 
   if (accountPages.includes(page)) {
     signIn = "";
-    avatar = `<div class="who"><span class="avatar"><i class="bi bi-person"></i></span> <i class="bi bi-chevron-down"></i>`;
+    avatar = `
+    <details class="who-profile">
+        <summary>
+            <span class="avatar"><i class="bi bi-person"></i></span>
+            <i class="bi bi-chevron-down"></i>
+        </summary>
+
+        <div class="profile-menu">
+            <a href="profile.html">Profile</a>
+            <a href="index.html">Log out</a>
+        </div>
+    </details>`;
   }
 
   return `
@@ -151,7 +178,7 @@ function makeCta() {
       <div class="box">
         <h2><i class="bi bi-flower1"></i> Be part of a kinder, stronger Armenia</h2>
         <p>Your support helps us create opportunities and brighter futures for those who need it most.</p>
-        <a class="btn" href="donate.html">Make a donation <i class="bi bi-arrow-right"></i></a>
+        <a class="btn home-btn" href="donate.html">Make a donation <i class="bi bi-arrow-right"></i></a>
       </div>
     </div>`;
 }
@@ -190,8 +217,10 @@ function makeFooter(light) {
             <h3>Get updates</h3>
             <p>Subscribe to our newsletter to receive news about our programs and upcoming opportunities.</p>
             <div class="signup">
-              <input placeholder="Your email">
-              <button onclick="alert('Thank you for subscribing!')"><i class="bi bi-arrow-right"></i></button>
+              <input id="email" placeholder="Your email">
+              <button onclick="if (emailCheck()) alert('Thank you for subscribing!'); else alert('Enter valid email');">
+              <i class="bi bi-arrow-right"></i>
+              </button>
             </div>
           </div>
         </div>
@@ -269,8 +298,30 @@ function drawHomeCards(category) {
   document.getElementById("slider").scrollLeft = 0;
 }
 
-function slide(distance) {                     // called by the arrows
-  document.getElementById("slider").scrollLeft += distance;
+function makeReview(review) {
+  return `
+    <div class="quote"><img class="avatar" src="${review.image}" alt="${review.name}">
+      <div>
+        <p>“${review.text}”</p>
+        <b>${review.name}</b>
+        <small>${review.role}</small>
+      </div>
+      <span class="quote-mark">”</span>
+    </div>`;
+}
+
+function drawHomeReviews() {
+  let html = "";
+  for (let i = 0; i < reviews.length; i++) {
+    html += makeReview(reviews[i]);
+  }
+  document.getElementById("voices-slider").innerHTML = html;
+  document.getElementById("voices-slider").scrollLeft = 0;
+}
+
+
+function slide(distance,id) {                     // called by the arrows
+  document.getElementById(id).scrollLeft += distance;
 }
 
 
@@ -376,6 +427,37 @@ function chooseFrequency(button) {
   }
 }
 
+function makeThumb(program) {
+  const select = document.getElementById("program");
+  const current = select.options[select.selectedIndex].text;
+
+  if (program.title === current){
+    return `
+    <a class="thumb" style="border-color: var(--blue); " href="program.html?id=${program.id}">
+      <img src="images/${program.image}.jpg" alt="">
+      <b>${program.title}</b>
+    </a>`;
+  }
+  return `
+    <a class="thumb" href="program.html?id=${program.id}">
+      <img src="images/${program.image}.jpg" alt="">
+      <b>${program.title}</b>
+    </a>`;
+}
+
+function drawDonateThumbs() {
+  let html = "";
+  for (let i = 0; i < programs.length; i++) {
+    if (programs[i].done !== true) { 
+       
+      html += makeThumb(programs[i]);
+    }
+  }
+  document.getElementById("thumbs").innerHTML = html;
+  document.getElementById("thumbs").scrollLeft = 0;
+}
+
+
 // The $25 / $50 / $100 buttons. "Other" (0) empties the box so the person can type.
 function chooseAmount(button, amount) {
   highlight(button);
@@ -395,43 +477,151 @@ function continueToPayment() {
   const last = document.getElementById("last").value;
   const email = document.getElementById("email").value;
 
-  if (select.value === "" || amount === "" || first === "" || last === "" || email === "") {
-    alert("Please choose a program, an amount and fill in your name and email.");
+
+  if (amount === "" || first === "" || last === "" || email === "") {
+    alert("Please fill in all the required fields properly.");
     
     return;
   }
-  if (!email.includes("@")) {                  // a real email always contains "@"
+
+  if (!emailCheck()) {                  
     alert("Please enter a valid email address.");
     return;
   }
-  localStorage.setItem("program", select.options[select.selectedIndex].text);
-  localStorage.setItem("frequency", frequency);
-  localStorage.setItem("amount", amount);
+
+  if (!phoneCheck()) {                  
+    alert("Please enter a valid phone number address.");
+    return;
+  }
+
+  if(select.options[select.selectedIndex].text !== "Select a program"){
+     sessionStorage.setItem("program", select.options[select.selectedIndex].text);
+  }
+  else {
+    sessionStorage.removeItem("program");
+  }
+ 
+  sessionStorage.setItem("frequency", frequency);
+  sessionStorage.setItem("amount", amount);
   location.href = "payment.html";
+}
+
+function emailCheck(){
+  const email = document.getElementById("email").value;
+  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  if (!emailPattern.test(email)) {
+        return false;
+ }
+ return true;
+}
+
+function phoneCheck(){
+  const phone = document.getElementById("phone").value;
+
+  if(phone === ""){
+    return true;
+  }
+  const phonePattern = /^\+?[0-9]{8,15}$/;
+
+  if (!phonePattern.test(phone)) {
+        return false;
+  }
+  return true;
 }
 
 
 /* ---------- 8. PAYMENT PAGE ---------- */
 
 function startPayment() {
-  let program = localStorage.getItem("program");
-  let amount = localStorage.getItem("amount");
-  let kind = localStorage.getItem("frequency");
-  setText("s-program", program);
+  let program = sessionStorage.getItem("program");
+  let amount = sessionStorage.getItem("amount");
+  let kind = sessionStorage.getItem("frequency");
+  if(program === null){
+     document.getElementById("row-program").style.display = "none";
+  }
+  else {
+    setText("s-program", program);
+  }
   setText("s-frequency", kind);
   setText("s-amount", "$" + amount);
   setText("pay-amount", "$" + amount);
 }
 
+function showCVV(first,second) {
+    let cvv = document.getElementById(first);
+    let eye = document.getElementById(second);
+
+    if (cvv.type === "password") {
+        cvv.type = "text";
+        eye.classList.remove("bi-eye-slash");
+        eye.classList.add("bi-eye");
+    }
+    else {
+        cvv.type = "password";
+        eye.classList.remove("bi-eye");
+        eye.classList.add("bi-eye-slash");
+    }
+}
+
+function validExpiry(expiry) {
+    const pattern = /^(0[1-9]|1[0-2])\/(\d{2})$/;
+
+    if (!pattern.test(expiry)) {
+        return false;
+    }
+
+    const [month, year] = expiry.split("/").map(Number);
+
+    const now = new Date();
+    const currentMonth = now.getMonth() + 1;
+    const currentYear = now.getFullYear() % 100;
+
+    if (year < currentYear ||
+        (year === currentYear && month < currentMonth)) {
+        return false;
+    }
+
+    return true;
+}
+
+function formatExpiry(input) {
+    let value = input.value.replace(/\D/g, "").slice(0, 4);
+
+    if (value.length >= 3) {
+        value = value.slice(0, 2) + "/" + value.slice(2);
+    }
+
+    input.value = value;
+}
+
 function pay() {
-  const card = document.getElementById("card").value;
-  const expiry = document.getElementById("expiry").value;
-  const cvv = document.getElementById("cvv").value;
-  if (card === "" || expiry === "" || cvv === "") {
-    alert("Please fill in all the card details.");
-    return;
-  }
-  setText("pay-card", `<div class="thanks"><h1>Thank you!</h1><p>Your donation will make a real difference.</p></div>`);
+    const card = document.getElementById("card").value;
+    const expiry = document.getElementById("expiry").value;
+    const cvv = document.getElementById("cvv").value;
+
+    if (card.length !== 16 || !/^\d{16}$/.test(card)) {
+        alert("Card number must contain exactly 16 digits.");
+        return;
+    }
+
+    if (!validExpiry(expiry)) {
+        alert("Please enter a valid expiry date (MM/YY).");
+        return;
+    }
+
+    if (!/^\d{3,4}$/.test(cvv)) {
+        alert("CVV must contain 3 or 4 digits.");
+        return;
+    }
+
+    setText("pay-card",
+        `<div class="thanks">
+            <img src="images/hope-logo-nane.png" alt="HOPE" class="login-logo">
+            <h1>Thank you!</h1>
+            <p>Your donation will make a real difference.</p>
+            <a href="programs.html" class="thanks-btn">View our programs</a>
+        </div>`);
 }
 
 
@@ -535,25 +725,167 @@ function saveSettings() {
 }
 
 /*-----------Project Request-----------*/
-function makeSidebarRequest() {
-  let active = page;
-  
-  const links = [
-    { id: "details", href: "details.html", icon: "bi bi-info-circle", text: "Details" },
-    { id: "sollution", href: "sollution.html", icon: "bi bi-lightbulb", text: "Sollution" },
-    { id: "contacts", href: "contacts.html", icon: "bi bi-telephone", text: "Contacts" }
-  ];
-  let html = "";
-  for (let i = 0; i < links.length; i++) {
-    const link = links[i];
-    let attributes = "";
-    { attributes += ` href="${link.href}"`; }       // no href = no link yet
-    if (link.id === active) { attributes += ` class="current"`; }
-    if (link.id === "settings") { html += `<hr>`; }
-    html += `<a${attributes}><i class="bi ${link.icon}"></i>${link.text}</a>`;
-  }
-  return html;
+function saveData(check = true) {
+    const inputs = document.querySelectorAll("input, textarea, select");
+
+    for (let i = 0; i < inputs.length; i++) {
+
+        if (check && !inputs[i].checkValidity()) {
+            return false;
+        }
+
+        sessionStorage.setItem(inputs[i].id, inputs[i].value);
+    }
+
+    return true;
 }
+
+function loadData() {
+    const inputs = document.querySelectorAll("input, textarea, select");
+
+    inputs.forEach(input => {
+        const savedValue = sessionStorage.getItem(input.id);
+
+        if (savedValue !== null) {
+            input.value = savedValue;
+        }
+    });
+}
+
+const requestpages = ["details.html", "solution.html", "contacts.html"];
+
+function nextPage() {
+    if(!saveData()){
+      alert("Please fill in all the required fields properly.");
+      return;
+    };
+
+    const currentPage = window.location.pathname.split("/").pop();
+    const index = requestpages.indexOf(currentPage);
+
+    if (index < requestpages.length - 1) {
+        window.location.href = requestpages[index + 1];
+    }
+}
+
+function backPage() {
+    saveData(false);
+    
+
+    const currentPage = window.location.pathname.split("/").pop();
+    const index = requestpages.indexOf(currentPage);
+
+    if (index > 0) {
+        window.location.href = requestpages[index - 1];
+    }
+}
+
+function countCharacters(first, second, check = false) {
+    const text = document.getElementById(first).value;
+    const count = document.getElementById(second);
+    
+    if(text.length === 0){
+        count.innerHTML = "The block can't be empty.";
+        count.classList.add("bad");
+    }
+    else if(check && text.length < 250) {
+        count.innerHTML = "You haven't entered 250 characters.";
+        count.classList.add("bad");
+    }
+    else {
+        count.innerHTML = text.length + " characters (minimum 250 characters)";
+        count.classList.remove("bad");
+    }
+}
+
+function emptyCheck(first, second) {
+    const text = document.getElementById(first).value;
+    const count = document.getElementById(second);
+
+    if(text.length === 0){
+        count.innerHTML = "The block can't be empty.";
+        count.classList.add("bad");
+    }
+    else{
+      count.innerHTML = "";
+    }
+}
+
+function validDate(date) {
+    const temp = document.getElementById(date).value;
+
+    const now = new Date();
+    const today = now.getFullYear() + "-" +
+        String(now.getMonth() + 1).padStart(2, "0") + "-" +
+        String(now.getDate()).padStart(2, "0");
+
+    const note = document.getElementById("date-note");
+
+    if (date === "start-date") {
+        if (temp < today) {
+            note.innerHTML = "The date cannot be earlier than today.";
+            return;
+        }
+        document.getElementById("end-date").disabled = false;
+    }
+    else if(date === "end-date") {
+        const start = document.getElementById("start-date").value;
+
+        if (start !== "" && temp < start) {
+            note.innerHTML = "The end date cannot be earlier than the start date.";
+            return;
+        }
+    }
+
+    note.innerHTML = "";
+}
+
+function validAmount() {
+  const amount = document.getElementById("amount").value;
+  const note = document.getElementById("amount-note");
+
+  if(amount <= 0){
+    note.innerHTML = "The amount can't be 0 or less.";
+    return;
+  }
+  note.innerHTML = "";
+}
+
+function sendRequest() {
+  const first = document.getElementById("first").value;
+  const last = document.getElementById("last").value;
+  const email = document.getElementById("email").value;
+  const phone = document.getElementById("phone").value;
+  if (first === "" || last === "" || email === "" || phone === "") {
+    alert("Please fill in all the card details.");
+    return;
+  }
+  if (!emailCheck()) {                  
+    alert("Please enter a valid email address.");
+    return;
+  }
+
+  if (!phoneCheck()) {                  
+    alert("Please enter a valid phone number address.");
+    return;
+  }
+  setText("contacts", `
+        <div class="thanks">
+            <img src="images/hope-logo-nane.png" alt="HOPE" class="login-logo">
+            <h1>Thank you!</h1>
+            <p></p>
+            <p>Your request has been successfully submitted and will be carefully reviewed by our team.</p>
+            <p>Due to the high volume of requests, please allow up to 5 business days for a response.</p>
+            <a href="programs.html" class="thanks-btn">View our programs</a>
+        </div>
+    `);
+}
+
+window.onload = function () {
+    loadData();
+};
+
+
 
 /* ---------- 11. START: build the shared parts and run the page ---------- */
 
@@ -569,11 +901,13 @@ if (document.getElementById("cta") !== null) {
 if (document.getElementById("sidebar") !== null) {
   document.getElementById("sidebar").innerHTML = makeSidebar();
 }
-if (document.getElementById("sidebar-request") !== null) {
-  document.getElementById("sidebar-request").innerHTML = makeSidebarRequest();
+
+
+if (page === "home") {
+   drawHomeCards("education"); 
+   drawHomeReviews();
 }
 
-if (page === "home") { drawHomeCards("education"); }
 else if (page === "programs") {
   if (location.search === "?done") {            // the link "View completed projects" opens the Completed tab
     chooseStatus(document.getElementById("tab-done"), "done");
@@ -582,7 +916,7 @@ else if (page === "programs") {
   }
 }
 else if (page === "program") { startProgram(); }
-else if (page === "donate") { startDonate(); }
+else if (page === "donate") { startDonate(); drawDonateThumbs();}
 else if (page === "payment") { startPayment(); }
 else if (page === "history") { startHistory(); }
 else if (page === "monthly") { startMonthly(); }

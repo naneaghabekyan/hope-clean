@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Solution - HOPE</title>
+  <!-- The font and the icons come from the internet -->
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Caveat:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="solution">
+
+<div id="header"></div>   <!-- the menu is built by script.js request-form,request-layout,-->
+<main>
+    <div class="page">
+    <div class="box dash">
+      
+        <!-- ===== 1. DETAILS ===== -->
+        <form class="form-card request-box">
+          <h2>Solution</h2>
+
+          <label>What do you offer? *</label>
+          <p class="hint">Describe how your project will solve the above-mentioned problem.</p>
+          <textarea class="long" maxlength="10000" id="ofer" oninput="countCharacters('ofer','count')" onblur="countCharacters('ofer','count', true)" minlength="250" required></textarea>
+          <small class="count" id="count">250-10000</small>
+
+          <label>Beneficiaries *</label>
+          <p class="hint">Provide a detailed description about your project's target group.</p>
+          <textarea class="long" maxlength="10000" id="benefit" oninput="countCharacters('benefit','count-benefit')" onblur="countCharacters('benefit','count-benefit', true)" minlength="250" required></textarea>
+          <small class="count" id="count-benefit">250-10000</small>
+
+
+          <label>Phases *</label>
+          <p class="hint">Define the phases, describe the activities you will do during each of them and the deliverables you will achieve.</p>
+          <textarea class="long" maxlength="10000" id="phases" oninput="countCharacters('phases','count-phase')" onblur="countCharacters('phases','count-phase', true)" minlength="250" required></textarea>
+          <small class="count" id="count-phase">250-10000</small>
+
+
+          <label>Risks *</label>
+          <p class="hint">Describe the potential risks that can negatively affect your project.</p>
+          <textarea class="long" maxlength="10000" id="risk" oninput="countCharacters('risk','count-risk')" onblur="countCharacters('risk','count-risk', true)" minlength="250" required></textarea>
+          <small class="count" id="count-risk">250-10000</small>
+
+          <label>Key Results *</label>
+          <p class="hint">List the key metrics that will help you understand whether your objective has been achieved.</p>
+          <textarea class="long" maxlength="10000" id="result" oninput="countCharacters('result','count-result')" onblur="countCharacters('result','count-result', true)" minlength="250" required></textarea>
+          <small class="count" id="count-result">250-10000</small>
+
+
+          <div class="request-buttons">
+             <button type="button" class ="btn" onclick="backPage()">Back</button>
+            <button type="button" class ="btn" onclick="nextPage()">Next</button>
+          </div>
+        </form>
+
+
+
+    </div>
+  </div>
+</main>
+  
+
+  <script src="script.js"></script>
+
+</body>
+</html>

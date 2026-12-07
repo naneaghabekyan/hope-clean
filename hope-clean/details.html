@@ -2,58 +2,79 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>Donation history - HOPE</title>
+  <title>Details - HOPE</title>
   <!-- The font and the icons come from the internet -->
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Caveat:wght@500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
   <link rel="stylesheet" href="style.css">
 </head>
-<body id="history">
+<body id="details">
 
-  <div id="header"></div>   <!-- the menu is built by script.js -->
+<div id="header"></div>   <!-- the menu is built by script.js request-form,request-layout,-->
+<main>
+    <div class="page">
+    <div class="box dash">
+      
+        <!-- ===== 1. DETAILS ===== -->
+        <form class="form-card request-box">
+          <h2>Details</h2>
 
-  <div class="page">
+          <label>Project Name *</label>
+          <p class="hint">Provide a name that conveys the general idea of the project.</p>
+          <input id="project-name" onblur="emptyCheck('project-name','name-note')" maxlength="100" required>
+          <small class="count" id="name-note"></small>
 
-  <div class="request-layout">
-
-    <div class="side-request" id="sidebar-request"></div>
-
-    <div class="request-content">
-      <h1>Request details</h1>
-      <p class="sub">Tell us about your request.</p>
-
-      <form class="request-form">
-
-        <div class="request-group">
-          <label>Request title</label>
-          <input type="text" placeholder="Enter request title">
-        </div>
-
-        <div class="request-group">
-          <label>Category</label>
-          <select>
-            <option value="">Select category</option>
-            <option>Education</option>
-            <option>Healthcare</option>
-            <option>Other</option>
+          <label>Regions *</label>
+          <p class="hint">Select the region where the project will be implemented.</p>
+          <select id="region" onblur="emptyCheck('region','region-note')" required>
+            <option value="">Select a region</option>
+            <option>Yerevan</option><option>Aragatsotn</option><option>Ararat</option><option>Armavir</option>
+            <option>Gegharkunik</option><option>Kotayk</option><option>Lori</option><option>Shirak</option>
+            <option>Syunik</option><option>Tavush</option><option>Vayots Dzor</option>
           </select>
-        </div>
+          <small class="count" id="region-note"></small>
 
-        <div class="request-group">
-          <label>Description</label>
-          <textarea placeholder="Describe your request..."></textarea>
-        </div>
 
-        <button type="submit" class="request-submit">Submit request</button>
+          <label>Category *</label>
+          <p class="hint">Select one of the suggested categories that your project is related to.</p>
+          <select id="category" onblur="emptyCheck('category','category-note')" required>
+            <option value="">Select a category</option>
+            <option>Education</option><option>Healthcare</option><option>Support for families</option>
+            <option>Community development</option><option>Emergency relief</option>
+          </select>
+          <small class="count" id="category-note"></small>
 
-      </form>
+          <label>Problem *</label>
+          <p class="hint">Describe the important problem in Armenia or faced by Armenians around the world that your project is addressing.</p>
+          <textarea id="problem" maxlength="10000" oninput="countCharacters('problem', 'count')" onblur="countCharacters('problem', 'count', true)" minlength="250" required></textarea>
+          <small class="count" id="count">0 characters (minimum 250 characters)</small>
+
+          <label>Requested amount *</label>
+          <p class="hint">Provide the total amount of money you need to completely implement your project.</p>
+          <input type="number" id="amount" placeholder="Amount in USD" oninput="validAmount()" required>
+          <small class="count bad" id="amount-note"></small>
+
+          <label>Project implementation start and end dates *</label>
+          <p class="hint">Campaign implementation period.</p>
+          <div class="request-row">
+            <div><input type="date" id="start-date" oninput="validDate('start-date')" required></div>
+            <div><input type="date" id="end-date" oninput="validDate('end-date')" disabled required></div>
+          </div>
+          <small class="count bad" id="date-note"></small>
+
+          <div class="request-buttons">
+            <button type="button" class ="btn" onclick="nextPage()">Next</button>
+          </div>
+        </form>
+
+
+
     </div>
-
   </div>
-</div>
-
-  <div id="footer"></div>   <!-- built by script.js -->
+</main>
+ 
 
   <script src="script.js"></script>
+
 </body>
 </html>
