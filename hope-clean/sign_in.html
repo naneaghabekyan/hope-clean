@@ -40,9 +40,9 @@
                         id="password"
                         placeholder="Enter your password"
                     >
-                    <a href="#" class="forgot-password">
+                    <button type="button" class="forgot-password" id="forgotPasswordBtn">
                         Forgot password?
-                    </a>
+                    </button>
                     <button type="submit" class="login-submit">Sign In </button>
                 </form>
 
@@ -53,6 +53,46 @@
 
             </section>
         </main>
+
+
+        <!-- մոռացել եմ գաղտնաբառը -->
+        <div class="forgot-modal" id="forgotPasswordModal">
+            <div class="forgot-modal-content">
+
+                <button type="button" class="forgot-close" id="forgotCloseBtn">
+                    <i class="bi bi-x-lg"></i>
+                </button>
+
+                <div class="forgot-icon">
+                    <i class="bi bi-lock"></i>
+                </div>
+
+                <h2>Forgot Password?</h2>
+
+                <p>
+                    Enter your email address and we'll send you
+                    instructions to reset your password.
+                </p>
+
+                <form id="forgotPasswordForm">
+                    <label for="resetEmail">Email address</label>
+
+                    <input
+                        type="email"
+                        id="resetEmail"
+                        placeholder="Enter your email address"
+                        required
+                    >
+
+                    <button type="submit" class="reset-submit">
+                        Send Reset Link
+                    </button>
+                </form>
+
+                <p class="reset-message" id="resetMessage"></p>
+
+            </div>
+        </div>
 
         <script src="script.js"></script>
         <script src="script_yelena.js"></script>

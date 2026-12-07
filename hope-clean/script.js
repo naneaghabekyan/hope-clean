@@ -131,7 +131,7 @@ function makeHeader() {
         <div class="menu">
           <a href="about.html" class="${page === 'about' ? 'on' : ''}">About Us</a>
           <a href="programs.html" class="${page === 'programs' ? 'on' : ''}">Programs</a>
-          <a>Volunteering</a>
+          <a href="volunteering.html" class="${page === 'volunteering' ? 'on' : ''}">Volunteering</a>
           <a href="contact.html" class="${page === 'contact' ? 'on' : ''}">Contact Us</a>
           ${signIn}
           <a class="donate-btn" href="donate.html">Donate</a>
