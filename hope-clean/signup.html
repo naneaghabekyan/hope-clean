@@ -64,20 +64,20 @@
                             <p class="password-hint">Use at least 8 characters, including a letter and a number.</p>
 
                             <label for="signupPassword">Password</label>
-                            <input 
-                                type="password"
-                                id="signupPassword"
-                                placeholder="Create a password"
-                                required
-                            >
+                            <!--աչք-->
+                            <div class="field right">
+                                <input type="password" id="signupPassword" placeholder="Create a password.">
+                                <i class="bi-eye-slash" id="hide" style="top: 13px;" onclick="showCVV('signupPassword','hide')"></i>
+                
+                            </div>
 
                             <label for="confirmPassword">Confirm password</label>
-                            <input 
-                                type="password"
-                                id="confirmPassword"
-                                placeholder="Re-enter your password"
-                                required
-                            >
+                            <!--աչք-->
+                            <div class="field right">
+                                <input type="password" id="confirmPassword" placeholder="Re-enter your password.">
+                                <i class="bi-eye-slash" id="hide" style="top: 13px;" onclick="showCVV('confirmPassword','hide')"></i>
+                
+                            </div>
 
                             <label class="terms">
                                 <input 

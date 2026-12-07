@@ -35,12 +35,14 @@
                         id="email"
                         placeholder="Enter your email address or phone"
                     >
+                    
                     <label for="password">Password</label>
-                    <input
-                        type="password"
-                        id="password"
-                        placeholder="Enter your password"
-                    >
+                    <!--աչք-->
+                    <div class="field right">
+                        <input type="password" id="password" placeholder="Please enter your password.">
+                        <i class="bi-eye-slash" id="hide" style="top: 13px;" onclick="showCVV('password','hide')"></i>
+                
+                    </div>
                     <button type="button" class="forgot-password" id="forgotPasswordBtn">
                         Forgot password?
                     </button>

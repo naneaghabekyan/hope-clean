@@ -972,3 +972,20 @@ function loadProfileData() {
 }
 
 loadProfileData();
+
+// Ելեն ավելացրել եմ փասվորդը
+function showCVV(first,second) {
+    let cvv = document.getElementById(first);
+    let eye = document.getElementById(second);
+
+    if (cvv.type === "password") {
+        cvv.type = "text";
+        eye.classList.remove("bi-eye-slash");
+        eye.classList.add("bi-eye");
+    }
+    else {
+        cvv.type = "password";
+        eye.classList.remove("bi-eye");
+        eye.classList.add("bi-eye-slash");
+    }
+}

@@ -43,7 +43,7 @@ const reviews = [
 // ընդհանուր ֆունկցիաներ
 
 const page = document.body.id;     // տվյալ պահին բացված էջ
-const accountPages = ["history", "monthly", "manage", "settings", "profile"];
+const accountPages = ["history", "monthly", "manage", "settings", "profile", "volunteering", "opportunity-details","opportunity-detail", "volunteer-app"];
 
 // էտ այդիով տեղը տեքստնա դնում html-ում
 function setText(id, text) {
