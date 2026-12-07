@@ -30,8 +30,6 @@ function loginPage() {
             alert("Password must contain at least 8 characters, one uppercase letter, one lowercase letter, and one number.");
             return;
         }
-
-        alert("Login successful!");
         window.location.href = "profile.html";
     });
     
@@ -870,3 +868,107 @@ if (forgotPasswordBtn && forgotPasswordModal) {
         forgotPasswordForm.reset();
     });
 }
+
+// անձնական էջի տվյալները որ փոխում ենք , էջում էլա փոխվում
+function saveSettings() {
+    const userData = {
+        firstName: document.getElementById("firstName").value,
+        lastName: document.getElementById("lastName").value,
+        employmentStatus: document.getElementById("employmentStatus").value,
+        email: document.getElementById("email").value,
+        phone: document.getElementById("phone").value,
+        country: document.getElementById("country").value,
+        city: document.getElementById("city").value
+    };
+
+    localStorage.setItem("hopeUserData", JSON.stringify(userData));// պահումա բրաուզերում, դրա հաշվին փոխվումա
+
+}
+
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const saveButton = document.getElementById("saveSettingsBtn");
+
+    // Պահպանված տվյալները բեռնում ենք դաշտերի մեջ
+    function loadSettings() {
+        const savedData = localStorage.getItem("hopeUserData");
+
+        if (!savedData) return;
+
+        const userData = JSON.parse(savedData);
+
+        document.getElementById("firstName").value = userData.firstName || "";
+        document.getElementById("lastName").value = userData.lastName || "";
+        document.getElementById("employmentStatus").value = userData.employmentStatus || "";
+        document.getElementById("email").value = userData.email || "";
+        document.getElementById("phone").value = userData.phone || "";
+        document.getElementById("country").value = userData.country || "Armenia";
+        document.getElementById("city").value = userData.city || "";
+    }
+
+    // Փոփոխությունները պահպանում ենք
+    function saveSettings() {
+        const userData = {
+            firstName: document.getElementById("firstName").value,
+            lastName: document.getElementById("lastName").value,
+            employmentStatus: document.getElementById("employmentStatus").value,
+            email: document.getElementById("email").value,
+            phone: document.getElementById("phone").value,
+            country: document.getElementById("country").value,
+            city: document.getElementById("city").value
+        };
+
+        localStorage.setItem("hopeUserData", JSON.stringify(userData));
+
+        alert("Changes saved successfully!");
+    }
+
+    if (saveButton) {
+        saveButton.addEventListener("click", saveSettings);
+    }
+
+    loadSettings();
+});
+
+
+function loadProfileData() {
+    const savedData = localStorage.getItem("hopeUserData");
+
+    if (!savedData) return;
+
+    const userData = JSON.parse(savedData);
+
+    const profileName = document.getElementById("profileName");
+    const profileEmail = document.getElementById("profileEmail");
+    const profilePhone = document.getElementById("profilePhone");
+    const profileCountry = document.getElementById("profileCountry");
+    const profileCity = document.getElementById("profileCity");
+    const profileEmployment = document.getElementById("profileEmployment");
+
+    if (profileName) {
+        profileName.textContent = `${userData.firstName} ${userData.lastName}`;
+    }
+
+    if (profileEmail) {
+        profileEmail.textContent = userData.email;
+    }
+
+    if (profilePhone) {
+        profilePhone.textContent = userData.phone;
+    }
+
+    if (profileCountry) {
+        profileCountry.textContent = userData.country;
+    }
+
+    if (profileCity) {
+        profileCity.textContent = userData.city;
+    }
+
+    if (profileEmployment) {
+        profileEmployment.textContent = userData.employmentStatus;
+    }
+}
+
+loadProfileData();
