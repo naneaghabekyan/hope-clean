@@ -483,7 +483,7 @@ const opportunities = {
     },
 
 
-    "after-school-gyumri": {
+    "after-school": {
         title: "After-school Learning in Gyumri",
         category: "Education",
         shortDescription: "Help children with their studies and support their educational development.",

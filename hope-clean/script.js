@@ -1,16 +1,16 @@
 // առկա ծրագրերրի մասիվ
 const programs = [
-  { id: "after-school", category: "education", tag: "Education", color: "", title: "After-School Learning Centers", text: "Quality education and a safe space for children in rural communities.", raised: 12000, goal: 20000, image: "education", days: 24, people: 58, group: "Children in rural communities" },
-  { id: "child-health", category: "healthcare", tag: "Healthcare", color: "tag-red", title: "Children’s Health Support", text: "Providing essential care and medical treatment for children in need.", raised: 8500, goal: 15000, image: "health", days: 21, people: 47, group: "Children and their families" },
-  { id: "food", category: "families", tag: "Support for families", color: "tag-yellow", title: "Food Assistance for Families", text: "Delivering food packages to vulnerable families across Armenia.", raised: 14250, goal: 25000, image: "food", days: 19, people: 66, group: "Vulnerable families" },
-  { id: "infrastructure", category: "community", tag: "Community development", color: "tag-green", title: "Community Infrastructure", text: "Improving basic infrastructure for stronger, more resilient communities.", raised: 8300, goal: 16000, image: "community", days: 33, people: 35, group: "Rural communities" },
-  { id: "emergency", category: "emergency", tag: "Emergency relief", color: "tag-purple", title: "Emergency Relief", text: "Providing urgent assistance to communities affected by natural disasters and crisis.", raised: 18000, goal: 30000, image: "emergency", days: 15, people: 92, group: "Communities affected by crisis" },
-  { id: "youth", category: "community", tag: "Youth development", color: "tag-yellow", title: "Youth Development", text: "Empowering young people through education and community projects.", raised: 10500, goal: 20000, image: "youth", days: 29, people: 44, group: "Young people" },
-  { id: "scholarships", category: "education", tag: "Education", color: "", title: "Scholarships for Rural Students", text: "Helping talented students access higher education.", raised: 24600, goal: 40000, image: "scholarship", days: 18, people: 73, group: "High school and university students" },
-  { id: "digital-skills", category: "education", tag: "Education", color: "", title: "Digital Skills for Youth", text: "Providing technology education and future-ready skills.", raised: 4200, goal: 10000, image: "digital", days: 30, people: 31, group: "Young people aged 14 to 24" },
-  { id: "teachers", category: "education", tag: "Education", color: "", title: "Teacher Training Program", text: "Training and tools for teachers in village schools.", raised: 6400, goal: 12000, image: "training", days: 27, people: 40, group: "Teachers in village schools" },
-  { id: "library", category: "education", tag: "Education", color: "", title: "School Library Renovation", text: "New books and furniture for village school libraries.", raised: 12000, goal: 12000, image: "about-library", people: 88, group: "Village school students", done: true },
-  { id: "winter", category: "families", tag: "Support for families", color: "tag-yellow", title: "Winter Warmth Packages", text: "Heating and warm clothing for families in mountain villages.", raised: 8000, goal: 8000, image: "food", people: 61, group: "Families in mountain villages", done: true }
+  { id: "after-school", category: "education", tag: "Education",  title: "After-School Learning Centers", text: "Quality education and a safe space for children in rural communities.", raised: 12000, goal: 20000, image: "education", days: 24, people: 58, group: "Children in rural communities" },
+  { id: "child-health", category: "healthcare", tag: "Healthcare", title: "Children’s Health Support", text: "Providing essential care and medical treatment for children in need.", raised: 8500, goal: 15000, image: "health", days: 21, people: 47, group: "Children and their families" },
+  { id: "food", category: "families", tag: "Support for families",  title: "Food Assistance for Families", text: "Delivering food packages to vulnerable families across Armenia.", raised: 14250, goal: 25000, image: "food", days: 19, people: 66, group: "Vulnerable families" },
+  { id: "infrastructure", category: "community", tag: "Community development", title: "Community Infrastructure", text: "Improving basic infrastructure for stronger, more resilient communities.", raised: 8300, goal: 16000, image: "community", days: 33, people: 35, group: "Rural communities" },
+  { id: "emergency", category: "emergency", tag: "Emergency relief", title: "Emergency Relief", text: "Providing urgent assistance to communities affected by natural disasters and crisis.", raised: 18000, goal: 30000, image: "emergency", days: 15, people: 92, group: "Communities affected by crisis" },
+  { id: "youth", category: "community", tag: "Youth development", title: "Youth Development", text: "Empowering young people through education and community projects.", raised: 10500, goal: 20000, image: "youth", days: 29, people: 44, group: "Young people" },
+  { id: "scholarships", category: "education", tag: "Education", title: "Scholarships for Rural Students", text: "Helping talented students access higher education.", raised: 24600, goal: 40000, image: "scholarship", days: 18, people: 73, group: "High school and university students" },
+  { id: "digital-skills", category: "education", tag: "Education", title: "Digital Skills for Youth", text: "Providing technology education and future-ready skills.", raised: 4200, goal: 10000, image: "digital", days: 30, people: 31, group: "Young people aged 14 to 24" },
+  { id: "teachers", category: "education", tag: "Education",  title: "Teacher Training Program", text: "Training and tools for teachers in village schools.", raised: 6400, goal: 12000, image: "training", days: 27, people: 40, group: "Teachers in village schools" },
+  { id: "library", category: "education", tag: "Education",  title: "School Library Renovation", text: "New books and furniture for village school libraries.", raised: 12000, goal: 12000, image: "about-library", people: 88, group: "Village school students", done: true },
+  { id: "winter", category: "families", tag: "Support for families", title: "Winter Warmth Packages", text: "Heating and warm clothing for families in mountain villages.", raised: 8000, goal: 8000, image: "food", people: 61, group: "Families in mountain villages", done: true }
 ];
 
 const defaultInfo = [
@@ -197,18 +197,14 @@ function makeFooter() {
 //ծրագրի քարտ "card" (home page) , "pcard" (programs page)
 function makeCard(p, type) {
   const link = "program.html?id=" + p.id; // որոշում ենք թե որ ծրագրի քարտն է, հղումն ենք գտնում
-  let buttons = `<a class="btn btn-small" href="donate.html?program=${p.id}">Donate</a><a class="btn btn-small btn-white">Volunteer</a>`;
+  let buttons = `<a class="btn btn-small" href="donate.html?program=${p.id}">Donate</a>
+                 <a class="btn btn-small btn-white" href="opportunity-details.html?id=${p.id}">Volunteer</a>`;
   if (p.done) {
     buttons = `<a class="btn btn-small btn-white" href="${link}">View details</a>`;   
-  }
-  let tag = "";
-  if (type === "pcard") {
-    tag = `<span class="tag ${p.color}">${p.tag}</span>`;
   }
   return `
     <div class="${type}">
       <a href="${link}"><img src="images/${p.image}.jpg" alt=""></a>
-      ${tag}
       <h3>${p.title}</h3>
       <p class="desc">${p.text}</p>
       <div class="money"><span>${money(p.raised)} raised of ${money(p.goal)}</span><span>${percent(p)}%</span></div>
