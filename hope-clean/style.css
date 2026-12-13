@@ -316,8 +316,7 @@ select, option {
 }
 
 .menu a:not(.on):hover {
-    transform: translateY(-2px); 
-    transition: 0.3s;
+    color: var(--blue);
 }
 
 .donate-btn { 
@@ -1110,7 +1109,7 @@ details p {
     width: 582px; 
     height: 330px; 
     object-fit: cover; 
-    border-radius: 45px 45px 45px 45px; 
+    border-radius: 45px; 
 }
 
 .pd-photo .pd-sun { 
@@ -1586,6 +1585,7 @@ input::-ms-clear {
     position: relative; 
     width: 394px; 
     height: 345px; 
+    
 }
 
 .polaroids img { 
@@ -1741,9 +1741,9 @@ input::-ms-clear {
     list-style: none; 
 }
 
-.who-profile summary::-webkit-details-marker { 
+/* .who-profile summary::-webkit-details-marker { 
     display: none; 
-}
+} */
 
 .who-profile summary::after { 
     display: none !important; 
