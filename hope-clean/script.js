@@ -99,7 +99,7 @@ function makeHeader() {
     <details class="who-profile">
         <summary>
             <span class="avatar"><i class="bi bi-person"></i></span>
-            <i class="bi bi-chevron-down"></i>
+            <i class="bi bi-chevron-down chervon"></i>
         </summary>
 
         <div class="profile-menu">
@@ -136,6 +136,15 @@ function makeHeader() {
     </div>`;
 }
 
+document.addEventListener("click", function(event) {
+    let menus = document.querySelectorAll(".who-profile");
+
+    menus.forEach(function(menu) {
+        if (!menu.contains(event.target)) {
+            menu.removeAttribute("open");
+        }
+    });
+});
 
 function makeCta() {
   return `

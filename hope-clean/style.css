@@ -1749,6 +1749,15 @@ input::-ms-clear {
     display: none !important; 
 }
 
+.who-profile summary .chervon {
+    transition: transform 0.3s ease;
+}
+
+.who-profile[open] summary .chervon { 
+    transform: rotate(180deg);
+}
+
+
 
 .who-profile .avatar { 
     width: 38px; 
