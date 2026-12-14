@@ -179,8 +179,9 @@ function makeFooter() {
           <div class="col2">
             <a href="about.html">About Us</a>
             <a href="programs.html">Programs</a>
-            <a>Volunteering</a>
+            <a href="volunteering.html">Volunteering</a>
             <a href="contact.html">Contact Us</a>
+            <a onclick="backTop()">Back to Top</a>
           </div>
           <div class="col3">
             <h3>Get updates</h3>
@@ -201,7 +202,9 @@ function makeFooter() {
     </div>`;
 }
 
-
+function backTop(){
+  window.scrollTo({top:0, behavior: "smooth"});
+}
 
 //ծրագրի քարտ "card" (home page) , "pcard" (programs page)
 function makeCard(p, type) {
