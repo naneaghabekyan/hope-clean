@@ -10,7 +10,7 @@
 * { 
     box-sizing:
      border-box; 
-} /* padding stays inside the width */
+} 
 
 body { 
     margin: 0; 
@@ -257,7 +257,7 @@ select, option {
 .bar div { 
     height: 100%; 
     background: var(--blue); 
-    border-radius: 5px; }   /* the width is set by the page */
+    border-radius: 5px; }   
 
 .money { 
     display: flex; 
@@ -1083,7 +1083,7 @@ details p {
 .pd-row { 
     display: flex; 
     gap: 26px; 
-}           /* left column + right column */
+}          
 
 .pd-left { 
     width: 992px; 
