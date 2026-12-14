@@ -434,291 +434,432 @@ opportunityButtons.forEach(button => {
 
 
 
+
 const opportunities = {
-    "plant-dilijan": {
-        title: "Plant a Greener Dilijan",
-        category: "Environment",
-        shortDescription: "Plant native trees and help care for shared green spaces with local residents.",
-        location: "Dilijan, Tavush, Armenia",
-        date: "8 Nov 2026",
-        image: "images/plant-dilijan.jpg",
-        registered: 28,
-        required: 40,
-
-        fullDescription: "This project brings volunteers and local residents together to plant native trees and care for the green spaces they share. Our goal is to support a greener Dilijan while encouraging a lasting connection to the local environment.",
-
-        extraTitle: "Why native trees matter",
-        extraDescription: "Native trees can support local wildlife, help protect soil and create healthier shared spaces as they grow. Thoughtful planting and ongoing care are both part of making a meaningful difference.",
-
-        tasksTitle: "How you’ll help",
-        tasks: [
-            {
-                title: "Prepare the planting area",
-                description: "Help clear small debris and prepare soil, following the team’s guidance."
-            },
-            {
-                title: "Plant and water native trees",
-                description: "Work alongside local residents to position saplings and give them a careful start."
-            },
-            {
-                title: "Care for shared green spaces",
-                description: "Help tidy the site and learn how young trees can be supported after planting."
-            }
-        ],
-
-        preparation: [
-            {
-                title: "Taking part",
-                description: "Be ready for outdoor teamwork and light physical tasks on uneven ground. Follow the team’s safety guidance. Let us know about any access or support needs when you register."
-            },
-            {
-                title: "What to bring",
-                description: "Wear sturdy closed-toe shoes and comfortable layers for November weather. Bring a refillable water bottle, a rain jacket and gardening gloves if you have them."
-            },
-            {
-                title: "Before you set off",
-                description: "The meeting point, start time and practical instructions will be shared after registration. Please wait for the team’s confirmation before making travel plans."
-            }
-        ]
-    },
-
-
     "after-school": {
-        title: "After-school Learning in Gyumri",
+        title: "After-School Learning Centers",
         category: "Education",
-        shortDescription: "Help children with their studies and support their educational development.",
-        location: "Gyumri, Shirak, Armenia",
-        date: "7-28 Nov 2026",
+        shortDescription: "Quality education and a safe space for children in rural communities.",
+        location: "Rural communities across Armenia",
+        date: "Schedule will be announced",
         image: "images/education.jpg",
         registered: 18,
         required: 30,
 
-        fullDescription: "This project creates a supportive learning environment for children who need extra help with their school subjects. Volunteers will work with students, encourage curiosity and help them build confidence in their learning abilities.",
+        fullDescription: "After-School Learning Centers provide children in rural communities with a safe and welcoming place to learn after regular school hours. Volunteers help students with homework, strengthen their understanding of school subjects and take part in educational activities that make learning engaging and enjoyable.",
 
-        extraTitle: "Every child deserves a chance to learn",
-        extraDescription: "Access to educational support can help children overcome learning difficulties and discover their strengths. By sharing your knowledge and patience, you can help create new opportunities for young learners.",
+        extraTitle: "A safe space to learn and grow",
+        extraDescription: "Some children need additional time, attention and encouragement to reach their learning goals. By sharing your knowledge and creating a supportive atmosphere, you can help children build confidence and discover their abilities.",
 
         tasksTitle: "How you'll help",
         tasks: [
             {
-                title: "Support school subjects",
-                description: "Help children understand their homework and practice subjects such as mathematics, Armenian and English."
+                title: "Support homework and school subjects",
+                description: "Help children review lessons, complete homework and practice subjects such as mathematics, Armenian and English."
             },
             {
-                title: "Encourage creative learning",
-                description: "Prepare simple educational games, reading activities and exercises that make learning enjoyable."
+                title: "Lead learning activities",
+                description: "Prepare reading sessions, educational games and simple group exercises suitable for the children's ages."
             },
             {
-                title: "Build confidence",
-                description: "Encourage children to ask questions, express their ideas and celebrate their progress."
+                title: "Encourage every learner",
+                description: "Listen to children's questions, celebrate their progress and help create a friendly, respectful learning environment."
             }
         ],
 
         preparation: [
             {
                 title: "Taking part",
-                description: "Be patient, friendly and ready to work with children of different learning levels. Previous teaching experience is helpful but not required."
+                description: "Be patient, supportive and comfortable working with children. Teaching experience is helpful, but a willingness to help and learn is most important."
             },
             {
                 title: "What to bring",
-                description: "Bring notebooks, pens and any educational materials you would like to use during the activities."
+                description: "Bring a notebook, pens and any age-appropriate learning materials or activity ideas you would like to share."
             },
             {
                 title: "Before you set off",
-                description: "The learning center address, meeting time and activity schedule will be shared after registration."
+                description: "The learning center address, volunteer schedule and age groups will be confirmed by the project coordinator after registration."
             }
         ]
     },
 
-    "community-health": {
-        title: "Community Health Outreach",
+    "child-health": {
+        title: "Children’s Health Support",
         category: "Healthcare",
-        shortDescription: "Support our medical team and help organize free health activities for the community.",
-        location: "Vanadzor, Lori, Armenia",
-        date: "14 Nov 2026",
+        shortDescription: "Providing essential care and medical treatment for children in need.",
+        location: "Partner healthcare centers in Armenia",
+        date: "Schedule will be announced",
         image: "images/health.jpg",
         registered: 12,
         required: 24,
 
-        fullDescription: "This community initiative brings volunteers and healthcare professionals together to support local residents through free health awareness activities. Volunteers will help organize the event, welcome visitors and make important health information easier to access.",
+        fullDescription: "Children’s Health Support helps children and families access essential healthcare and treatment. Volunteers support the work of partner healthcare teams by helping families navigate activities, organizing non-medical tasks and creating a calm, welcoming environment for children receiving care.",
 
-        extraTitle: "Healthy communities start with care",
-        extraDescription: "Health awareness and access to reliable information can help people make informed decisions about their wellbeing. Small acts of support can make healthcare activities more welcoming and accessible.",
+        extraTitle: "Every child deserves a healthy future",
+        extraDescription: "Access to healthcare can make a lasting difference in a child's life. Volunteers contribute by offering practical support to families and healthcare staff, while medical decisions and treatment remain the responsibility of qualified professionals.",
 
         tasksTitle: "How you'll help",
         tasks: [
             {
-                title: "Welcome community members",
-                description: "Help visitors find the right activity and guide them through the event."
+                title: "Welcome children and families",
+                description: "Greet visitors, provide basic directions and help families find the appropriate service or activity."
             },
             {
-                title: "Support event organization",
-                description: "Prepare activity areas, organize materials and assist the healthcare team with non-medical tasks."
+                title: "Assist with non-medical activities",
+                description: "Organize materials, prepare activity spaces and help keep shared areas comfortable and welcoming."
             },
             {
-                title: "Share health information",
-                description: "Help distribute educational materials and direct visitors to qualified healthcare professionals."
+                title: "Support child-friendly activities",
+                description: "Help arrange games, reading or creative activities that can make waiting periods more comfortable for children."
             }
         ],
 
         preparation: [
             {
                 title: "Taking part",
-                description: "Be respectful, responsible and comfortable communicating with people of different ages. Medical qualifications are not required for general volunteer tasks."
+                description: "Be patient, caring and respectful of children's and families' privacy. Medical qualifications are not required for the non-medical volunteer tasks described in this program."
             },
             {
                 title: "What to bring",
-                description: "Bring a notebook, pen and comfortable clothing suitable for a full day of community activities."
+                description: "Wear clean, comfortable clothing and bring a notebook and pen. Follow any additional requirements provided by the healthcare partner."
             },
             {
                 title: "Before you set off",
-                description: "The event location, meeting time and assigned responsibilities will be provided after registration."
+                description: "The partner center, meeting time and volunteer responsibilities will be shared after registration. Follow all health, hygiene and safety instructions."
             }
         ]
     },
 
-    "helping-older-people": {
-        title: "A Helping Hand for Older People",
+    "food": {
+        title: "Food Assistance for Families",
         category: "Support for families",
-        shortDescription: "Bring groceries, conversation and everyday support to older people living alone.",
-        location: "Yerevan, Armenia",
-        date: "7-21 Nov 2026",
-        image: "images/hand.jpg",
-        registered: 15,
-        required: 25,
+        shortDescription: "Delivering food packages to vulnerable families across Armenia.",
+        location: "Communities across Armenia",
+        date: "Schedule will be announced",
+        image: "images/food.jpg",
+        registered: 20,
+        required: 35,
 
-        fullDescription: "This initiative connects volunteers with older people who may need additional everyday support. Through friendly visits, grocery assistance and simple acts of kindness, volunteers can help older residents feel more connected to their communities.",
+        fullDescription: "Food Assistance for Families supports households facing food insecurity by preparing and delivering essential food packages. Volunteers work with the coordination team to sort donated and purchased supplies, pack family parcels and help organize their distribution to participating households.",
 
-        extraTitle: "A little kindness means a lot",
-        extraDescription: "Social connection and practical support can make everyday life easier for older people. A friendly conversation, a helping hand or simply taking time to listen can have a meaningful impact.",
+        extraTitle: "A food package can bring real relief",
+        extraDescription: "Reliable access to essential food items helps families manage difficult periods with greater security. Careful preparation, respectful communication and coordinated delivery help ensure that assistance reaches the people it is intended for.",
 
         tasksTitle: "How you'll help",
         tasks: [
             {
-                title: "Help with everyday shopping",
-                description: "Assist with grocery shopping and delivering essential items according to the agreed arrangements."
+                title: "Sort food supplies",
+                description: "Check, organize and group food items according to the distribution list and the coordinator's instructions."
             },
             {
-                title: "Spend time together",
-                description: "Visit older residents, have friendly conversations and listen to their stories."
+                title: "Prepare family packages",
+                description: "Pack essential food products into parcels and check that each package follows the project guidelines."
             },
             {
-                title: "Offer practical support",
-                description: "Help with simple everyday tasks while respecting each person's independence and privacy."
+                title: "Help with distribution",
+                description: "Assist the team with organizing deliveries and handing packages to participating families respectfully."
             }
         ],
 
         preparation: [
             {
                 title: "Taking part",
-                description: "Be patient, considerate and respectful. Follow the coordinator's instructions and maintain appropriate personal boundaries."
+                description: "Be ready to work as part of a team and help with light lifting, sorting and packing. Treat every family with dignity and respect."
             },
             {
                 title: "What to bring",
-                description: "Bring comfortable clothing, a charged phone and any items specifically requested by the project coordinator."
+                description: "Wear comfortable clothing and closed-toe shoes. Reusable gloves may be useful during sorting and packing."
             },
             {
                 title: "Before you set off",
-                description: "Visit arrangements and contact information will be shared after registration. Do not visit anyone without prior confirmation."
+                description: "The collection point, distribution area, schedule and any transport arrangements will be confirmed after registration."
             }
         ]
     },
 
-    "winter-essentials": {
-        title: "Winter Essentials for Families",
-        category: "Support for families",
-        shortDescription: "Sort warm clothing and pack essential supplies for families who need extra support.",
-        location: "Goris, Syunik, Armenia",
-        date: "21 Nov 2026",
-        image: "images/winter-halp.jpg",
-        registered: 18,
+    "infrastructure": {
+        title: "Community Infrastructure",
+        category: "Community development",
+        shortDescription: "Improving basic infrastructure for stronger, more resilient communities.",
+        location: "Rural communities across Armenia",
+        date: "Schedule will be announced",
+        image: "images/community.jpg",
+        registered: 14,
+        required: 28,
+
+        fullDescription: "Community Infrastructure brings volunteers and local residents together to improve shared spaces and support practical community projects. Depending on the local plan, activities may include cleaning public areas, helping refresh community spaces, planting greenery and assisting with simple improvement projects under the guidance of the organizing team.",
+
+        extraTitle: "Better shared spaces strengthen communities",
+        extraDescription: "Safe, accessible and welcoming public spaces help residents connect and take part in community life. Working together on local improvements encourages cooperation and gives residents a stronger sense of ownership of the places they share.",
+
+        tasksTitle: "How you'll help",
+        tasks: [
+            {
+                title: "Improve shared spaces",
+                description: "Help clean and organize selected public areas such as community yards, parks or shared outdoor spaces."
+            },
+            {
+                title: "Assist with community projects",
+                description: "Support simple painting, planting, sorting or setup activities assigned by the project coordinator."
+            },
+            {
+                title: "Work with local residents",
+                description: "Coordinate with community members and other volunteers to keep activities organized and respectful of local needs."
+            }
+        ],
+
+        preparation: [
+            {
+                title: "Taking part",
+                description: "Be ready for teamwork and light physical tasks. Some activities may take place outdoors; follow the coordinator's safety instructions and do not perform work requiring professional qualifications."
+            },
+            {
+                title: "What to bring",
+                description: "Wear comfortable clothes that can get dirty and sturdy closed-toe shoes. Bring water and work gloves if available."
+            },
+            {
+                title: "Before you set off",
+                description: "The exact site, activity plan, meeting point and required equipment will be confirmed after registration."
+            }
+        ]
+    },
+
+    "emergency": {
+        title: "Emergency Relief",
+        category: "Emergency relief",
+        shortDescription: "Providing urgent assistance to communities affected by natural disasters and crisis.",
+        location: "Affected communities in Armenia",
+        date: "Based on response needs",
+        image: "images/emergency.jpg",
+        registered: 22,
+        required: 40,
+
+        fullDescription: "Emergency Relief supports communities affected by natural disasters and other crises. Volunteers help the response team with practical, non-specialist tasks such as sorting donated supplies, preparing relief packages, organizing essential items and supporting distribution through designated coordination points.",
+
+        extraTitle: "Organized help matters in a crisis",
+        extraDescription: "During emergencies, communities need timely and coordinated support. Volunteers make a valuable contribution by following established procedures, helping relief teams stay organized and treating affected people with care and dignity.",
+
+        tasksTitle: "How you'll help",
+        tasks: [
+            {
+                title: "Sort donated supplies",
+                description: "Organize food, hygiene products, clothing and other approved donations according to the team's instructions."
+            },
+            {
+                title: "Prepare relief packages",
+                description: "Pack essential items into clearly organized packages based on the current needs identified by coordinators."
+            },
+            {
+                title: "Support distribution teams",
+                description: "Help manage supplies and assist at approved distribution points under the supervision of the response team."
+            }
+        ],
+
+        preparation: [
+            {
+                title: "Taking part",
+                description: "Be calm, responsible and ready to follow instructions. Volunteers must not enter unsafe areas, carry out rescue operations or perform tasks requiring specialist training."
+            },
+            {
+                title: "What to bring",
+                description: "Wear practical clothing and closed-toe shoes. Bring water and a charged phone; wait for the coordinator's instructions about any additional equipment."
+            },
+            {
+                title: "Before you set off",
+                description: "Only travel to a confirmed volunteer location after receiving instructions from the response coordinator. Locations and activities may change depending on safety conditions."
+            }
+        ]
+    },
+
+    "youth": {
+        title: "Youth Development",
+        category: "Youth development",
+        shortDescription: "Empowering young people through education and community projects.",
+        location: "Youth centers and communities across Armenia",
+        date: "Schedule will be announced",
+        image: "images/youth.jpg",
+        registered: 16,
+        required: 30,
+
+        fullDescription: "Youth Development creates opportunities for young people to learn, connect and take an active role in their communities. Volunteers support educational workshops, group activities, mentoring sessions and community projects that help young people develop confidence, practical skills and a sense of responsibility.",
+
+        extraTitle: "Young people can shape their communities",
+        extraDescription: "When young people have access to supportive spaces and meaningful activities, they can discover their strengths and turn ideas into action. Volunteers help create an encouraging environment where every participant can contribute.",
+
+        tasksTitle: "How you'll help",
+        tasks: [
+            {
+                title: "Support workshops and activities",
+                description: "Help prepare and facilitate educational, creative and teamwork activities for young participants."
+            },
+            {
+                title: "Encourage participation",
+                description: "Help young people share ideas, work together and take part in discussions and group projects."
+            },
+            {
+                title: "Assist with community initiatives",
+                description: "Support the planning and organization of youth-led activities that respond to local community needs."
+            }
+        ],
+
+        preparation: [
+            {
+                title: "Taking part",
+                description: "Be approachable, responsible and interested in working with young people. Communication and teamwork skills are useful; relevant experience is welcome but not essential."
+            },
+            {
+                title: "What to bring",
+                description: "Bring a notebook, pen and any workshop materials requested by the coordinator."
+            },
+            {
+                title: "Before you set off",
+                description: "The youth center, participant age group, session schedule and activity plan will be provided after registration."
+            }
+        ]
+    },
+
+    "scholarships": {
+        title: "Scholarships for Students",
+        category: "Education",
+        shortDescription: "Helping talented students access higher education.",
+        location: "Students across Armenia",
+        date: "Schedule will be announced",
+        image: "images/scholarship.jpg",
+        registered: 10,
         required: 20,
 
-        fullDescription: "This project brings volunteers together to prepare winter essentials for families who need additional support during the colder months. Volunteers will help organize donated items, prepare supply packages and support the distribution process.",
+        fullDescription: "Scholarships for Students helps talented and motivated students overcome financial barriers to higher education. Volunteers support the program by sharing information about scholarship opportunities, helping with application preparation activities and assisting the team with student outreach and program administration.",
 
-        extraTitle: "Warmth is more than clothing",
-        extraDescription: "Access to warm clothing and essential supplies can help families prepare for difficult winter conditions. Every carefully prepared package represents a contribution to a warmer and more supportive community.",
+        extraTitle: "Talent deserves an opportunity",
+        extraDescription: "Financial challenges should not prevent motivated students from pursuing their educational goals. Through organized support and guidance, this program helps students learn about available opportunities and prepare stronger applications.",
 
         tasksTitle: "How you'll help",
         tasks: [
             {
-                title: "Sort donated items",
-                description: "Organize clothing, blankets and other donated essentials by type, size and condition."
+                title: "Share scholarship information",
+                description: "Help communicate program information, eligibility guidance and application deadlines to interested students."
             },
             {
-                title: "Prepare winter packages",
-                description: "Pack suitable items into organized packages according to the project's distribution plan."
+                title: "Support application preparation",
+                description: "Assist students with organizing documents, checking application requirements and preparing materials, without making decisions on their behalf."
             },
             {
-                title: "Support distribution",
-                description: "Help the coordination team prepare and organize packages for delivery to participating families."
+                title: "Help with outreach and events",
+                description: "Support information sessions, student meetings and other activities that connect applicants with the program team."
             }
         ],
 
         preparation: [
             {
                 title: "Taking part",
-                description: "Be ready for teamwork and light physical activities, including sorting and packing supplies."
+                description: "Be organized, attentive and respectful of students' personal information. Clear communication and basic computer skills are helpful."
             },
             {
                 title: "What to bring",
-                description: "Wear comfortable clothing and closed-toe shoes. Bring reusable gloves if you have them."
+                description: "Bring a laptop if available, along with a notebook and pen. Any required program materials will be provided by the coordinator."
             },
             {
                 title: "Before you set off",
-                description: "The collection point, meeting time and distribution arrangements will be shared after registration."
+                description: "The application support format, meeting location and schedule will be shared after registration."
             }
         ]
     },
 
     "digital-skills": {
-        title: "Digital Skills, Shared with Care",
-        category: "Community development",
-        shortDescription: "Guide first-time learners through email, online services and everyday digital tools.",
-        location: "Ijevan, Tavush, Armenia",
-        date: "5-19 Dec 2026",
-        image: "images/computer.jpg",
+        title: "Digital Skills for Youth",
+        category: "Education",
+        shortDescription: "Providing technology education and future-ready skills.",
+        location: "Youth centers and communities across Armenia",
+        date: "Schedule will be announced",
+        image: "images/digital.jpg",
         registered: 8,
         required: 16,
 
-        fullDescription: "This project helps community members become more confident using everyday digital tools. Volunteers will support beginners as they learn basic computer skills, use email and explore useful online services in a friendly learning environment.",
+        fullDescription: "Digital Skills for Youth helps young people develop practical technology skills and prepare for a digital future. Volunteers support learning sessions in areas such as computer basics, online safety, productivity tools, digital communication and introductory technology topics.",
 
-        extraTitle: "Digital knowledge opens doors",
-        extraDescription: "Digital skills can make education, communication and everyday services more accessible. Sharing your knowledge can help others become more independent and confident in the digital world.",
+        extraTitle: "Digital skills create new opportunities",
+        extraDescription: "Technology is an important part of education, work and everyday life. By sharing practical knowledge, volunteers can help young people become more confident, creative and responsible digital users.",
 
         tasksTitle: "How you'll help",
         tasks: [
             {
-                title: "Introduce basic computer skills",
-                description: "Help learners become familiar with computers, keyboards, file management and basic applications."
+                title: "Teach practical digital skills",
+                description: "Help participants practice computer basics, file organization, document creation and other everyday digital tasks."
             },
             {
-                title: "Practice email and online services",
-                description: "Guide participants through creating and using email accounts and navigating common online services safely."
+                title: "Introduce online safety",
+                description: "Discuss safe browsing, privacy, strong passwords and responsible behavior when using online platforms."
             },
             {
-                title: "Provide individual support",
-                description: "Answer questions, repeat instructions when needed and help learners practice at their own pace."
+                title: "Support hands-on projects",
+                description: "Guide young people through simple digital exercises and small projects while encouraging questions and independent learning."
             }
         ],
 
         preparation: [
             {
                 title: "Taking part",
-                description: "Be patient and comfortable explaining basic digital concepts. Previous experience helping beginners is useful but not required."
+                description: "Be comfortable using everyday digital tools and explaining them in a clear, patient way. Previous teaching experience is helpful but not required."
             },
             {
                 title: "What to bring",
-                description: "Bring a laptop if you have one, along with a notebook and pen for preparing simple learning materials."
+                description: "Bring a laptop if you have one, plus a notebook and pen. The coordinator will confirm what equipment is available at the learning location."
             },
             {
                 title: "Before you set off",
-                description: "The training location, available equipment and session schedule will be confirmed after registration."
+                description: "The participant age group, training location, session schedule and topics will be confirmed after registration."
+            }
+        ]
+    },
+
+    "teachers": {
+        title: "Teacher Training Program",
+        category: "Education",
+        shortDescription: "Training and tools for teachers in village schools.",
+        location: "Village schools across Armenia",
+        date: "Schedule will be announced",
+        image: "images/training.jpg",
+        registered: 9,
+        required: 18,
+
+        fullDescription: "Teacher Training Program supports educators in village schools by helping them access practical learning resources, training activities and useful classroom tools. Volunteers assist with workshop organization, preparation of materials and basic technology support so teachers can explore new approaches to teaching.",
+
+        extraTitle: "Supporting teachers supports every learner",
+        extraDescription: "Teachers play a central role in their communities. Access to useful resources, peer learning and practical training can help educators strengthen classroom activities and create more engaging learning experiences for students.",
+
+        tasksTitle: "How you'll help",
+        tasks: [
+            {
+                title: "Prepare training materials",
+                description: "Help organize presentations, printed resources and practical exercises for teacher workshops."
+            },
+            {
+                title: "Assist during workshops",
+                description: "Welcome participants, support group activities and help facilitators keep sessions organized."
+            },
+            {
+                title: "Provide basic technology support",
+                description: "Help teachers use available digital tools and equipment during training activities, within your level of knowledge."
+            }
+        ],
+
+        preparation: [
+            {
+                title: "Taking part",
+                description: "Be organized, communicative and willing to support adult learners. Experience with education, presentations or digital tools is useful but not mandatory."
+            },
+            {
+                title: "What to bring",
+                description: "Bring a laptop if available, a notebook and a pen. Training materials and any additional equipment needs will be communicated by the coordinator."
+            },
+            {
+                title: "Before you set off",
+                description: "The participating school, workshop location, meeting time and volunteer responsibilities will be confirmed after registration."
             }
         ]
     }
-
 };
+
 
 
 
